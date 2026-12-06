@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<defs><marker id="a6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker></defs>
+<rect width="880" height="300" fill="#fff"/>
+<g class="bx">
+<rect x="10" y="40" width="160" height="76" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="90" y="72.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">总任务</text>
+<text x="90" y="93.9" font-size="13" fill="#6B7280" text-anchor="middle">「把厨房收拾干净」</text>
+</g>
+<g class="bx">
+<rect x="10" y="176" width="160" height="76" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="90" y="219.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">现在的画面</text>
+</g>
+<path d="M170 78 L238 88" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M170 204 L205 204 L205 112 L238 112" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="240" y="62" width="180" height="76" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="330" y="94.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">模型：先想</text>
+<text x="330" y="115.9" font-size="13" fill="#6B7280" text-anchor="middle">像写文字一样写出来</text>
+</g>
+<path d="M420 100 L466 100" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="468" y="62" width="170" height="76" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="553" y="94.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">眼前这一小步</text>
+<text x="553" y="115.9" font-size="13" fill="#6B7280" text-anchor="middle">「拿起盘子」</text>
+</g>
+<path d="M553 138 L553 182" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M170 226 L466 226" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="468" y="184" width="170" height="84" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="553" y="210.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">同一个模型：再动手</text>
+<text x="553" y="231.4" font-size="13" fill="#6B7280" text-anchor="middle">动作专家</text>
+<text x="553" y="252.4" font-size="13" fill="#6B7280" text-anchor="middle">Flow Matching 10 步</text>
+</g>
+<path d="M638 226 L690 226" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="692" y="192" width="176" height="68" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="780" y="220.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">50 步动作</text>
+<text x="780" y="241.9" font-size="13" fill="#6B7280" text-anchor="middle">50 Hz 下是 1 秒</text>
+</g>
+<text x="660" y="92" font-size="13" fill="#6B7280" text-anchor="start">不用每次都想，</text>
+<text x="660" y="112" font-size="13" fill="#6B7280" text-anchor="start">比出动作的次数少</text>
+<text x="240" y="292" font-size="13" fill="#6B7280" text-anchor="start">出动作时只看「拿起盘子」，不再看总任务。</text>
+</svg>

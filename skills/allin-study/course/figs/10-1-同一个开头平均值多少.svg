@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 318" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<defs><marker id="a059669" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="aDC2626" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker></defs>
+<rect width="880" height="318" fill="#fff"/>
+<path d="M170 144 L230 89.5 L300 45 L358 45" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<g class="bx">
+<rect x="360" y="20" width="250" height="50" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="485" y="50" font-size="14" fill="#111827" text-anchor="middle" font-weight="700">20 步，成功</text>
+</g>
+<text x="630" y="50" font-size="15" fill="#111827" text-anchor="start">回报 −20</text>
+<path d="M170 144 L230 125.8 L300 111 L358 111" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<g class="bx">
+<rect x="360" y="86" width="250" height="50" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="485" y="116" font-size="14" fill="#111827" text-anchor="middle" font-weight="700">30 步，成功</text>
+</g>
+<text x="630" y="116" font-size="15" fill="#111827" text-anchor="start">回报 −30</text>
+<path d="M170 144 L230 162.2 L300 177 L358 177" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<g class="bx">
+<rect x="360" y="152" width="250" height="50" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="485" y="182" font-size="14" fill="#111827" text-anchor="middle" font-weight="700">40 步，成功</text>
+</g>
+<text x="630" y="182" font-size="15" fill="#111827" text-anchor="start">回报 −40</text>
+<path d="M170 144 L230 198.4 L300 243 L358 243" fill="none" stroke="#DC2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#aDC2626)"/>
+<g class="bx">
+<rect x="360" y="218" width="250" height="50" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+<text x="485" y="248" font-size="14" fill="#111827" text-anchor="middle" font-weight="700">走了 30 步，失败</text>
+</g>
+<text x="630" y="248" font-size="15" fill="#111827" text-anchor="start">回报 −30 − 80 = −110</text>
+<g class="bx">
+<rect x="10" y="102" width="160" height="84" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="90" y="138.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">同一个开头</text>
+<text x="90" y="159.9" font-size="13" fill="#6B7280" text-anchor="middle">画面几乎一样</text>
+</g>
+<path d="M10 284 L870 284" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="10" y="308" font-size="15" fill="#111827" text-anchor="start" font-weight="700">价值 V = 四次的平均 = (−20 − 30 − 40 − 110) ÷ 4 = −50</text>
+</svg>

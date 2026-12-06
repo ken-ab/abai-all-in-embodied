@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>勾选清单｜条件、要求、找什么样的人</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 225px; padding: 34px 36px 30px 120px; } .card::before { content: ""; position: absolute; left: 100px; top: 0; bottom: 0; width: 4px; background: #f4a6a9; }
+  .head { font-size: 72px; font-weight: 900; margin-bottom: 8px; }
+  .item { position: relative; height: 104px; line-height: 104px; font-size: 46px; font-weight: 800; border-bottom: 4px solid #cbd5e1; white-space: nowrap; }
+  .box { position: absolute; left: -92px; top: 26px; width: 52px; height: 52px; border: 6px solid #1d1d1f; border-radius: 12px; background: #fff; }
+  .box svg { position: absolute; left: -2px; top: -10px; width: 64px; height: 64px; }
+</style>
+<!-- 横线本子，说到一条勾一条。最多 6 条。（来自 12-01） -->
+<div class="card"><div class="head" id="title"></div><div id="items"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '找搭子 🙋', ITEMS = [['同一所学校', 0.5], ['一起在学的', 1.1], ['专业不限', 1.7], ['一起去图书馆', 2.3], ['还能聊聊天', 2.9]];   // 文字、第几秒勾上
+  window.CARD = { duration: 4.5, still: 4 };
+  $('#title').textContent = TITLE;
+  $('#items').innerHTML = ITEMS.map(([text]) => `<div class="item"><span class="box"><svg viewBox="0 0 64 64"><path pathLength="1" d="M12 34 L27 48 L54 14" fill="none" stroke="#1f9d5b" stroke-width="10"
+    stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="text">${text}</span></div>`).join('');
+  window.setT = t => {
+    enter($('.card'), t);
+    $$('.item').forEach((e, i) => {
+      const at = ITEMS[i][1], p = progress(t, at + 0.1, 0.25);
+      e.querySelector('.text').style.opacity = progress(t, at - 0.15);
+      e.querySelector('path').style.opacity = p ? 1 : 0; e.querySelector('path').style.strokeDasharray = `${p} 1`;
+    });
+  };
+  setT(CARD.still);
+</script>
+</html>

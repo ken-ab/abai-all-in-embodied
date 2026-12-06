@@ -1,0 +1,51 @@
+# 本机硬件配置的填写示例。平台不读这个文件。
+#
+# 双击 setup.cmd 会检测硬件、写好 rig/local.yaml（不进仓库），一般不用手填。
+# 换电脑、换 USB 口就重新运行 setup.cmd；想自己改，照这里的说明改 rig/local.yaml。
+# 环境变量优先：B601_RUNTIME、B601_LEADER_PORT、B601_TASK（选任务）、B601_RIG（换一份本机配置）。
+
+schema: 1
+name: local
+
+python: C:/b601/.venv-lerobot/Scripts/python.exe    # 只是记一笔；启动脚本读的是 state/python.txt
+runtime: C:/b601/runtime           # 里面要有 pcan/x64/PCANBasic.dll 和 ffmpeg/ffmpeg.exe
+
+follower:                          # B601-RS 从臂，PCAN-USB
+  port: can0@1000000
+  id: follower1                    # 标定文件的名字：%USERPROFILE%\.cache\huggingface\lerobot\calibration\robots\seeed_b601_rs_follower\follower1.json
+leader:                            # reBot Arm 102 主臂，CH340 串口（换 USB 口编号会变）。只用拖动示教可以不接
+  port: COM3
+  baudrate: 1000000
+  id: rebot_arm_102_leader
+
+cameras:
+  common: {type: opencv, backend: 700, fourcc: MJPG, width: 640, height: 480, fps: 30}   # 700 = DirectShow
+  rotation: {wrist: 180, overhead: 0}   # 腕部相机倒着装时是 180
+  # 两台同型号相机只能靠 USB 实例 ID 区分，换 USB 口 ID 会变。几种接法按顺序试：
+  # 第一个 when_present 在线的生效，最后一项是兜底，不写 when_present。只有一种接法就只写一项。
+  layouts:
+    - name: 插在扩展坞上时
+      when_present: 'USB\VID_0000&PID_0001&MI_00\0&AAAAAAA&0&0000'
+      wrist: ['USB\VID_0000&PID_0001&MI_00\0&AAAAAAA&0&0000']
+      overhead: ['USB\VID_0000&PID_0001&MI_00\0&BBBBBBB&0&0000']
+    - name: 直接插电脑时
+      wrist: ['USB\VID_0000&PID_0001&MI_00\0&CCCCCCC&0&0000']
+      overhead: ['USB\VID_0000&PID_0001&MI_00\0&DDDDDDD&0&0000']
+
+web:
+  port: 11024                      # http://127.0.0.1:11024/ 数据回看、/capture 现场采集、/camera 相机参数
+
+default_task: tissue-pick          # 没设 B601_TASK 时用哪个任务（tasks/<名字>/）
+data_root: C:/b601-data            # 录像放 <data_root>/<任务名>/recordings/
+task_data_roots: {}                # 某个任务要放别处时写在这里：{任务名: 目录}
+
+# 可选：自己的程序，加到现场采集页「开始采集」的下拉框里。不写就没有。
+# 用平台的 Python 在新终端窗口里运行，当前目录是脚本所在的文件夹，环境变量 B601_PLATFORM 是平台的 platform 文件夹、
+# B601_TASK 是采集页的任务。页面会镜像这个窗口，提示和模型推理一样时网页上的按键也能用。
+# args 只能写不带空格、引号和 & | < > 之类符号的参数。改了要重开网页服务（任务栏里最小化的黑窗口）。
+# extra_programs:
+#   - name: 我的实验                     # 下拉框里的分组名
+#     script: D:/my-lab/run_experiment.py
+#     options:                          # 每项一个选择：显示的名字、传给脚本的参数
+#       - {label: 空跑，不上力, args: [--dry-run]}
+#       - {label: 正式, args: []}

@@ -1,0 +1,38 @@
+# 系列设置。复制到你的项目根目录，改成自己的。AI 每期开工先读它，脚本不读。
+# 当期说的要求优先于这里。
+
+series_name: "你的系列名"          # 作者自己用的是「All In 具身」
+author: "你的账号名"
+episode_format: "Day{n}"           # 期数怎么写；不编号就写 ""
+episode_in_video: false            # 成片画面里不烧期数，改号不用重导
+
+title_format: "{series}{episode}｜{title}"   # 发布标题；不想带系列名就写 "{title}"
+cover_small_text: "{series}｜{episode}"      # 封面上的小字；不要就写 ""
+
+content_type: "科研日常"           # 科研日常 / 教程讲解 / 两类都有
+typical_length: "2:00-2:50"
+speed: 1.0                         # 默认原速；只有开头慢时才到 1.1，最多 1.15
+
+platforms: [douyin, xiaohongshu, wechat_channels, bilibili]   # 删掉你不发的
+cover:
+  candidates: 10                   # 每期出几张候选
+  xiaohongshu_pk: 4                # 主封面加备选一共几张；平台没有这个入口就写 1
+  sizes: {douyin: 1080x1440, xiaohongshu: 1080x1440, wechat_channels: 1080x1260, bilibili: [1440x1080, 1920x1080]}
+
+# 每个平台分开写。活动话题会变：过期的删掉，新的补上。另外记了话题清单的，在 制作规则.md 里写明放在哪。
+# AI 写文案时照这里和那份清单用，不自己编；清单没有或对不上才问你。
+hashtags:
+  douyin: []
+  xiaohongshu: []
+  wechat_channels: []
+  bilibili: []
+
+music: "用原声，不关联平台音乐"
+review: false                      # 要做发布前预测和 72 小时复盘就改成 true；预测和登记放在别处的，在这里注明
+
+# 定稿过的卡和案例收在这个文件旁边的 素材库/ 里，library.py 自动写。
+
+# 这台电脑上哪个 Python 能干这两件事。空着就用平时那个；路径用 doctor.py --find 找
+python:
+  transcribe: ""                   # 装了 faster-whisper 或 mlx-whisper 的
+  cards: ""                        # 装了 playwright 的

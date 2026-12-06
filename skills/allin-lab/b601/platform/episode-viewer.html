@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据回看 · B601</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+    color: #152738;
+    background: #eef2f5;
+    --border: #d8e1e7;
+    --muted: #4f6374;
+    --accent: #116e70;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1450px; margin: auto; padding: 20px clamp(14px, 3vw, 38px) 32px; }
+  h1, h2, p, figure { margin: 0; }
+  h1 { font-size: clamp(23px, 3vw, 30px); letter-spacing: -.02em; }
+  h2 { font-size: 16px; }
+  button, select, input { font: inherit; }
+  button, select { min-height: 35px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 7px; background: #fff; color: inherit; }
+  button:not(:disabled) { cursor: pointer; }
+  button:disabled, select:disabled { opacity: .5; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .top, .row, .chooser, .plot-controls, .playbar, .time-line { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 13px; }
+  .top { justify-content: space-between; padding-bottom: 14px; }
+  /* Same switch as the 现场采集 page (capture-web.css). */
+  .workspace-nav { display: flex; align-items: center; gap: 4px; border: 1px solid #dce5e3; background: #fff; border-radius: 8px; padding: 2px; }
+  .workspace-nav a { display: block; padding: 6px 13px; border-radius: 5px; color: #617780; text-decoration: none; white-space: nowrap; font-size: 14px; }
+  .workspace-nav a[aria-current=page] { background: #e2efeb; color: #12594d; font-weight: 650; }
+  #refresh { flex: none; }
+  .sub, .hint, .label, .cam-caption { color: var(--muted); font-size: 13px; }
+  .sub { margin-top: 4px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 11px; }
+  .selection { padding: 11px 14px; }
+  .chooser label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .chooser label span { flex: none; white-space: nowrap; }
+  .chooser label:first-child { flex: 1 1 470px; }
+  #batch { flex: 1; min-width: 0; }
+  .task { padding-top: 8px; color: #314a5d; font-size: 13px; overflow-wrap: anywhere; }
+  #status { min-height: 19px; margin: 8px 1px; font-size: 13px; color: var(--muted); }
+  #status.error { color: #9a3217; }
+  .cameras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .camera { overflow: hidden; }
+  .camera figcaption { padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 650; }
+  .camera-stage { position: relative; background: #101923; height: clamp(190px, 33vh, 390px); }
+  video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .camera-message { position: absolute; left: 12px; bottom: 12px; padding: 4px 8px; border-radius: 5px; color: #fff7e1; background: #584018; font-size: 13px; pointer-events: none; }
+  .controls { margin-top: 12px; padding: 10px 13px; }
+  .playbar { gap: 8px; }
+  #play { min-width: 67px; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 650; }
+  .time-line { flex: 1 1 350px; flex-wrap: nowrap; gap: 10px; }
+  .seek-wrap { flex: 1; min-width: 40px; position: relative; }
+  #seek { display: block; width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .seek-markers { position: absolute; inset: 0 8px; pointer-events: none; }
+  #faultTick { position: absolute; top: -3px; bottom: -3px; width: 3px; background: #bc2c36; border-radius: 2px; }
+  .fault { margin-top: 10px; padding: 8px 10px; border: 1px solid #efcbce; border-radius: 7px; background: #fff5f5; }
+  .fault strong { color: #a22730; }
+  .fault p { margin: 4px 0; overflow-wrap: anywhere; font-size: 13px; }
+  .fault summary { cursor: pointer; font-size: 13px; }
+  .fault pre { font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; }
+  #faultJump { min-height: 28px; color: #a22730; }
+  .numbers, td { font-variant-numeric: tabular-nums; }
+  .numbers { white-space: nowrap; font-size: 13px; }
+  .readout { padding-top: 8px; }
+  .pill { background: #edf5f4; color: #255052; border-radius: 5px; padding: 3px 8px; font-size: 12px; }
+  .pill.warn { background: #fff0d8; color: #785019; }
+  #trainingTotal { white-space: nowrap; font-weight: 650; }
+  .analysis { margin-top: 12px; padding: 12px 14px 5px; }
+  .plot-controls { justify-content: space-between; }
+  .joint-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+  .joint-filters button { min-height: 31px; padding: 3px 8px; font-size: 13px; }
+  .joint-filters button[aria-pressed=true] { background: #edf5f4; border-color: #a6c7c7; font-weight: 650; }
+  .swatch { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+  .plot { position: relative; margin-top: 5px; }
+  canvas { display: block; width: 100%; height: clamp(210px, 27vh, 330px); cursor: crosshair; touch-action: pan-y; }
+  #cursor { position: absolute; top: 17px; bottom: 36px; width: 2px; background: #172838; pointer-events: none; opacity: .8; }
+  .frame-detail { margin-top: 12px; padding: 12px 14px; }
+  .joint-angles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 8px 0 0; }
+  .joint-angles div { min-width: 0; padding: 6px 8px; border-radius: 6px; background: #f2f6f8; }
+  .joint-angles dt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
+  .joint-angles dd { margin: 2px 0 0; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .frame-detail details { margin-top: 9px; }
+  .frame-detail summary { color: var(--muted); font-size: 13px; cursor: pointer; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin-top: 9px; text-align: right; white-space: nowrap; font-size: 13px; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid #e6edf1; }
+  thead { background: #f2f6f8; }
+  tbody th, thead th:first-child { text-align: left; }
+  tbody tr:last-child > * { border-bottom: none; }
+  @media (max-width: 650px) {
+    .cameras { gap: 8px; }
+    .camera figcaption { padding: 6px 8px; gap: 5px; font-size: 13px; white-space: nowrap; }
+    .cam-caption { overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+    .camera-stage { height: auto; aspect-ratio: 4 / 3; }
+    .camera-stage video { position: absolute; inset: 0; }
+    .time-line { flex-basis: 100%; }
+    .joint-angles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .joint-angles div { padding-inline: 5px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>{{TASK_TITLE}}</h1>
+    <nav class="workspace-nav" aria-label="工作区"><a href="/" aria-current="page">数据回看</a><a href="/capture">现场采集</a><a href="/camera">相机参数</a></nav>
+  </header>
+  <section class="selection card" aria-label="录制选择">
+    <div class="chooser">
+      <label><span>批次</span><select id="batch" aria-label="录制批次"></select></label>
+      <button type="button" id="refresh">刷新录制</button>
+      <label><span>条目</span><select id="episode" aria-label="录制条目"></select></label>
+      <span id="trainingTotal" class="pill" role="status">可供训练 —</span>
+    </div>
+    <p id="task" class="task"></p>
+  </section>
+  <p id="status" role="status">正在读取本机录制……</p>
+  <div class="cameras">
+    <figure class="camera card">
+      <figcaption>俯视相机 <span id="overheadCaption" class="cam-caption"></span></figcaption>
+      <div class="camera-stage">
+        <video id="overhead" muted playsinline preload="auto" aria-label="俯视录像"></video>
+        <span id="overheadMessage" class="camera-message" hidden></span>
+      </div>
+    </figure>
+    <figure class="camera card">
+      <figcaption>腕部相机 <span id="wristCaption" class="cam-caption"></span></figcaption>
+      <div class="camera-stage">
+        <video id="wrist" muted playsinline preload="auto" aria-label="腕部录像"></video>
+        <span id="wristMessage" class="camera-message" hidden></span>
+      </div>
+    </figure>
+  </div>
+  <section class="controls card" aria-label="同步播放">
+    <div class="playbar">
+      <button type="button" id="play" disabled>播放</button>
+      <button type="button" id="prev" disabled aria-label="前一帧">前一帧</button>
+      <button type="button" id="next" disabled aria-label="后一帧">后一帧</button>
+      <select id="speed" aria-label="播放速度">
+        <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option>
+        <option value="2">2×</option><option value="4">4×</option>
+      </select>
+      <div class="time-line">
+        <div class="seek-wrap">
+          <input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="时间轴" disabled>
+          <div class="seek-markers" aria-hidden="true"><span id="faultTick" hidden></span></div>
+        </div>
+        <span id="elapsed" class="numbers">0.000 / 0.000 秒</span>
+      </div>
+    </div>
+    <div class="row readout">
+      <span class="pill numbers" id="frameLabel">帧 —</span>
+      <span class="pill numbers" id="wallLabel">采集时刻 —</span>
+      <span class="pill" id="basisLabel">时间轴 —</span>
+      <span class="pill" id="cameraQuality">俯视取帧 —</span>
+    </div>
+    <div class="fault" id="fault" hidden>
+      <div class="row"><strong id="faultTitle"></strong><button type="button" id="faultJump">跳到断点前</button></div>
+      <p id="faultNote"></p>
+      <details id="faultDetails"><summary>故障日志</summary><pre id="faultLog"></pre></details>
+    </div>
+  </section>
+  <section class="frame-detail card" aria-labelledby="detailTitle">
+    <h2 id="detailTitle">当前帧关节角度</h2>
+    <dl id="jointAngles" class="joint-angles"></dl>
+    <details>
+      <summary>当前帧的其他参数</summary>
+      <p class="hint" id="detailHint"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="当前帧参数表">
+        <table><thead id="jointHead"></thead><tbody id="jointBody"></tbody></table>
+      </div>
+    </details>
+  </section>
+  <section class="analysis card" aria-labelledby="plotTitle">
+    <div class="plot-controls">
+      <div class="row"><h2 id="plotTitle">七轴曲线</h2><select id="metric" aria-label="曲线参数"></select></div>
+      <div id="jointFilters" class="joint-filters" aria-label="显示的关节"></div>
+    </div>
+    <p id="legend" class="hint"></p>
+    <div class="plot">
+      <canvas id="chart" aria-label="关节参数曲线。点击曲线可跳到对应时刻"></canvas>
+      <div id="cursor" hidden></div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const roles = ["overhead", "wrist"];
+const jointLabels = ["J1 底座", "J2 肩", "J3 肘", "J4 腕俯仰", "J5 腕偏航", "J6 腕滚转", "J7 夹爪"];
+const colors = ["#1462ad", "#b45015", "#167650", "#8c40a1", "#a37304", "#237d88", "#bb3d60"];
+const labels = {
+  position: "实测角度 (°)", target: "下发目标 (°)", error: "目标减实测 (°)",
+  leader: "主臂角度 (°)", velocity: "实际速度 (°/s)", torque: "反馈力矩 (N·m)", action: "数据集动作",
+};
+const stages = {
+  prepare_or_record: "准备或录制", enable_follower: "使能从臂", read_leader: "读取主臂", read_follower: "读取从臂",
+  read_cameras: "读取相机", check_follower_feedback: "检查从臂反馈", send_action: "下发动作",
+  recording_queue: "写入队列", disable_follower: "失能从臂", save_episode: "保存录像", return_to_start: "自动回位",
+};
+const clock = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", second: "2-digit",
+  hourCycle: "h23", fractionalSecondDigits: 3,
+});
+const plotMargins = {left: 58, right: 18, top: 17, bottom: 36};
+let batches = [], episode = null, players = [], cells = [], graphWidth = 0;
+const angleCells = [];
+let activeJoints = new Set(jointLabels.keys());
+let selectedFrame = 0, playbackLoop = 0, generation = 0, playing = false, ready = false;
+
+function setStatus(text, error = false) {
+  byId("status").textContent = text;
+  byId("status").classList.toggle("error", error);
+}
+
+async function getJSON(path) {
+  const response = await fetch(path);
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "读取失败");
+  return result;
+}
+
+function setChoices(select, options) {
+  select.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
+}
+
+async function refreshBatches() {
+  const previous = batches[Number(byId("batch").value)];
+  const previousEpisode = byId("episode").value;
+  try {
+    batches = await getJSON("/api/batches");
+    const training = batches.find(batch => batch.currentTraining);
+    byId("trainingTotal").textContent = training ? "可供训练 " + training.episodes + " 条" : "可供训练 —";
+    byId("trainingTotal").title = training ? "最新已验证训练版 · " + training.name : "尚无已验证训练版";
+    setChoices(byId("batch"), batches.map((batch, i) => [
+      i, ({training:"训练版", corrections:"纠错采集", recordings:"原始录制"}[batch.group] || batch.group) + " · " + batch.name + " · " + batch.episodes + " 条"
+      + (batch.interruptions.length ? " + " + batch.interruptions.length + " 条中断" : ""),
+    ]));
+    if (!batches.length) {
+      setStatus("保存第一条录制后，点「刷新录制」。");
+      return;
+    }
+    const index = batches.findIndex(batch => previous && batch.group === previous.group && batch.name === previous.name);
+    byId("batch").value = Math.max(0, index);
+    await chooseBatch(index >= 0 ? previousEpisode : null);
+  } catch (error) {
+    setStatus(error.message, true);
+  }
+}
+
+async function chooseBatch(previous = null) {
+  const batch = batches[Number(byId("batch").value)];
+  const trainable = new Set(batch.trainable);
+  const options = Array.from({length: batch.episodes}, (_, i) => [String(i), "第 " + (i + 1) + " 条"
+    + (batch.returnFaults.includes(i) ? " · 回位故障" : "") + (trainable.has(i) ? " · 已入训练" : "")]);
+  options.push(...batch.interruptions.map(i => ["i" + i, "第 " + (i + 1) + " 条 · 中断"]));
+  setChoices(byId("episode"), options);
+  byId("episode").value = options.some(([value]) => value === previous)
+    ? previous : options[batch.episodes ? batch.episodes - 1 : options.length - 1][0];
+  await loadEpisode();
+}
+
+function controls() {
+  byId("play").disabled = !ready || !players.length;
+  for (const name of ["seek", "prev", "next", "metric"]) byId(name).disabled = !ready;
+}
+
+function stopPlayback() {
+  playing = false;
+  cancelAnimationFrame(playbackLoop);
+  for (const player of players) player.video.pause();
+  byId("play").textContent = "播放";
+}
+
+function cameraMessage(role, message) {
+  byId(role + "Message").textContent = message;
+  byId(role + "Message").hidden = !message;
+}
+
+function axisEnd() {
+  return Math.max(episode.time.at(-1) ?? 0, episode.fault?.time ?? 0);
+}
+
+function showFault(fault) {
+  byId("fault").hidden = !fault;
+  byId("faultTick").hidden = fault?.time == null;
+  if (!fault) return;
+  const request = fault.request;
+  const subject = fault.joint ? fault.joint + (request.inferred ? "（推断）" : "") : "关节未记录";
+  const position = fault.time == null ? fault.timeBasis : fault.time.toFixed(3) + " 秒 · " + fault.timeBasis;
+  const type = episode.interrupted ? "采集中断" : "保存后回位故障";
+  byId("faultTitle").textContent = [type, position, subject].join(" · ");
+  byId("faultNote").textContent = [fault.localTime, stages[fault.stage] || fault.stage, fault.note, fault.videoError]
+    .filter(Boolean).join(" · ");
+  byId("faultJump").hidden = !episode.count || fault.time == null;
+  byId("faultJump").textContent = episode.interrupted ? "跳到断点前" : "跳到录像末帧";
+  if (fault.time != null) byId("faultTick").style.left = (100 * fault.time / (axisEnd() || 1)) + "%";
+  const protocol = [request.motor_can_id == null ? "" : "CAN ID " + request.motor_can_id,
+    request.host_id ? "主机 " + request.host_id : "", request.parameter ? "参数 " + request.parameter : "",
+    request.timeout_ms ? request.timeout_ms + " ms 超时" : ""].filter(Boolean).join(" · ");
+  const drive = Object.entries(fault.drive).map(([joint, status]) =>
+    joint + " 驱动缓存 · " + (status.faults?.join("、") || "故障字 " + status.fault_raw)
+    + " · 告警字 " + status.warning_raw);
+  const frame = fault.frameIndex == null ? "" : "程序帧号 " + fault.frameIndex + "（从 0 起）";
+  const disable = fault.disableAcknowledged == null ? "" : fault.disableAcknowledged
+    ? "日志记录七轴失能调用均已确认" : "日志记录失能调用未全部确认";
+  byId("faultLog").textContent = [frame, protocol, ...new Set(fault.messages), disable, ...drive].filter(Boolean).join("\n");
+  byId("faultDetails").hidden = !byId("faultLog").textContent;
+  byId("faultDetails").open = !!fault.messages.length;
+}
+
+async function prepareVideo(role, track, token) {
+  if (!track) {
+    cameraMessage(role, "没有保存的视频");
+    return null;
+  }
+  const video = byId(role);
+  cameraMessage(role, "正在加载……");
+  const available = await new Promise(resolve => {
+    const done = result => {
+      clearTimeout(timer);
+      video.removeEventListener("loadedmetadata", loaded);
+      video.removeEventListener("error", failed);
+      resolve(result);
+    };
+    const loaded = () => done(true);
+    const failed = () => done(false);
+    const timer = setTimeout(failed, 9000);
+    video.addEventListener("loadedmetadata", loaded);
+    video.addEventListener("error", failed);
+    video.src = track.src;
+  });
+  if (token !== generation) return null;
+  cameraMessage(role, available ? "" : "视频暂时无法播放");
+  if (!available) return null;
+  video.controls = track.sync === false;
+  byId(role + "Caption").textContent = video.videoWidth + " × " + video.videoHeight
+    + (video.controls ? " · 独立播放，帧未对齐" : "");
+  return {role, video, ...track};
+}
+
+async function loadEpisode() {
+  const token = ++generation;
+  const batch = batches[Number(byId("batch").value)];
+  stopPlayback();
+  ready = false;
+  episode = null;
+  players = [];
+  selectedFrame = 0;
+  controls();
+  byId("task").textContent = "";
+  byId("cursor").hidden = true;
+  byId("elapsed").textContent = "0.000 / 0.000 秒";
+  byId("frameLabel").textContent = "帧 —";
+  byId("wallLabel").textContent = "采集时刻 —";
+  showFault(null);
+  for (const value of angleCells) value.textContent = "—";
+  for (const role of roles) {
+    byId(role).controls = false;
+    byId(role).removeAttribute("src");
+    byId(role).load();
+    byId(role + "Caption").textContent = "";
+    cameraMessage(role, "");
+  }
+  setStatus("正在读取视频和关节数据……");
+  try {
+    const value = byId("episode").value;
+    const query = new URLSearchParams({group: batch.group, batch: batch.name, index: value.replace(/^i/, "")});
+    if (value.startsWith("i")) query.set("interrupted", "1");
+    const data = await getJSON("/api/episode?" + query);
+    if (token !== generation) return;
+    const tracks = await Promise.all(roles.map(role => prepareVideo(role, data.videos[role], token)));
+    if (token !== generation) return;
+    const available = tracks.filter(Boolean);
+    players = available.filter(track => track.sync !== false);
+    episode = data;
+    if (data.series.target) data.series.error = data.series.target.map((row, i) => row.map(
+      (value, j) => value === null || data.series.position[i][j] === null ? null : value - data.series.position[i][j],
+    ));
+    byId("task").textContent = data.task ? "任务 · " + data.task : "未记录任务文本";
+    byId("seek").max = axisEnd() || 1;
+    showFault(data.fault);
+    const missing = data.overheadValid.filter(value => value === false).length;
+    const hasQuality = data.overheadValid.some(value => value !== null);
+    byId("cameraQuality").textContent = hasQuality ? "俯视缺帧 " + missing + " / " + data.count : "未记录俯视缺帧标记";
+    byId("cameraQuality").classList.toggle("warn", missing > 0);
+    byId("basisLabel").textContent = data.timeBasis === "capture" ? "横轴 · 实采时间" : "横轴 · 视频时间";
+    setStatus(
+      "第 " + (data.index + 1) + " 条 · " + data.count + " 帧 · " + data.fps + " fps"
+      + (data.interrupted ? " · 录制中断" : "")
+      + (data.traceStatus === "mismatch" ? " · 遥测帧数不齐，显示数据集时间和状态" : "")
+      + (data.interrupted && data.traceStatus === "missing" ? " · 未留存遥测" : "")
+      + (available.length < 2 ? " · " + available.length + " 路视频可播放" : ""),
+      data.interrupted || available.length < 2,
+    );
+    ready = data.count > 0;
+    controls();
+    buildDetail();
+    drawChart();
+    seekFrame(0);
+  } catch (error) {
+    if (token === generation) setStatus(error.message, true);
+  }
+}
+
+function buildDetail() {
+  const metricList = [["angle", "角度 · 实测和目标"], ...Object.keys(labels)
+    .filter(key => key !== "position" && key !== "target" && key in episode.series)
+    .map(key => [key, labels[key]])];
+  if (!episode.series.target) metricList[0][1] = "实测角度";
+  const oldMetric = byId("metric").value;
+  setChoices(byId("metric"), metricList);
+  if (metricList.some(([key]) => key === oldMetric)) byId("metric").value = oldMetric;
+
+  const fields = Object.keys(labels).filter(key => key in episode.series);
+  const header = document.createElement("tr");
+  for (const text of ["关节", ...fields.map(key => labels[key])]) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = text;
+    header.append(th);
+  }
+  byId("jointHead").replaceChildren(header);
+  cells = [];
+  byId("jointBody").replaceChildren(...jointLabels.map((joint, j) => {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = joint;
+    tr.append(th);
+    for (const field of fields) {
+      const td = document.createElement("td");
+      cells.push({td, field, j});
+      tr.append(td);
+    }
+    return tr;
+  }));
+  byId("detailHint").textContent = episode.series.target ? "角度为电机侧读数，主臂角度单列。" : "数据集动作沿用原坐标。";
+}
+
+function showFrame(frame) {
+  selectedFrame = frame;
+  const time = episode.time[frame];
+  byId("seek").value = time;
+  byId("elapsed").textContent = time.toFixed(3) + " / " + axisEnd().toFixed(3) + " 秒";
+  byId("frameLabel").textContent = "帧 " + (frame + 1) + " / " + episode.count;
+  const wall = episode.wallMs[frame];
+  byId("wallLabel").textContent = "采集时刻 " + (wall == null ? "—" : clock.format(new Date(wall)));
+  if (players.some(player => player.role === "overhead")) {
+    cameraMessage("overhead", episode.overheadValid[frame] === false ? "此帧缺失 · 黑帧占位" : "");
+  }
+  for (const [joint, cell] of angleCells.entries()) {
+    const angle = episode.series.position[frame][joint];
+    cell.textContent = angle === null ? "—" : angle.toFixed(2) + "°";
+  }
+  for (const {td, field, j} of cells) {
+    const value = episode.series[field][frame][j];
+    td.textContent = value === null ? "—" : value.toFixed(2);
+  }
+  const fraction = time / (axisEnd() || 1);
+  byId("cursor").style.left = (plotMargins.left + fraction * graphWidth) + "px";
+  byId("cursor").hidden = false;
+}
+
+function seekFrame(frame) {
+  if (!ready) return;
+  stopPlayback();
+  frame = Math.max(0, Math.min(episode.count - 1, frame));
+  for (const {video, start, end} of players) {
+    const insideFrame = Math.min(.006, .25 / episode.fps);
+    video.currentTime = Math.min(end - .001, start + episode.videoTime[frame] + insideFrame);
+  }
+  showFrame(frame);
+}
+
+function frameAt(times, time, nearest = false) {
+  let lo = 0, hi = times.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (times[mid] <= time) lo = mid + 1;
+    else hi = mid;
+  }
+  const earlier = Math.max(0, lo - 1);
+  return nearest && lo < times.length && Math.abs(times[lo] - time) < Math.abs(times[earlier] - time) ? lo : earlier;
+}
+
+function syncPlayback() {
+  if (!playing) return;
+  const primary = players[0];
+  if (primary.video.ended || primary.video.currentTime >= primary.end - .002) {
+    seekFrame(episode.count - 1);
+    return;
+  }
+  const time = primary.video.currentTime - primary.start;
+  const frame = frameAt(episode.videoTime, time + .001);
+  if (selectedFrame !== frame) showFrame(frame);
+  for (const player of players.slice(1)) {
+    const desired = Math.min(player.end - .001, Math.max(player.start, player.start + time));
+    if (!player.video.seeking && Math.abs(player.video.currentTime - desired) > .08) {
+      player.video.currentTime = desired;
+    }
+  }
+  playbackLoop = requestAnimationFrame(syncPlayback);
+}
+
+async function togglePlayback() {
+  if (!ready || !players.length) return;
+  if (playing) { stopPlayback(); return; }
+  if (selectedFrame === episode.count - 1) seekFrame(0);
+  const token = generation;
+  byId("play").disabled = true;
+  try {
+    for (const {video} of players) video.playbackRate = Number(byId("speed").value);
+    await Promise.all(players.map(({video}) => video.play()));
+    if (token !== generation) return;
+    playing = true;
+    byId("play").textContent = "暂停";
+    syncPlayback();
+  } catch (error) {
+    if (token === generation) {
+      stopPlayback();
+      setStatus("播放暂时失败，请再点一次播放。", true);
+    }
+  } finally {
+    if (token === generation) controls();
+  }
+}
+
+function drawChart() {
+  if (!episode) return;
+  const canvas = byId("chart"), ctx = canvas.getContext("2d");
+  const width = canvas.clientWidth, height = canvas.clientHeight, scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const {left, right, top, bottom} = plotMargins;
+  graphWidth = width - left - right;
+  const graphHeight = height - top - bottom;
+  if (graphWidth < 1 || graphHeight < 1) return;
+  const tMax = axisEnd() || 1;
+  const x = t => left + graphWidth * t / tMax;
+  const metric = byId("metric").value;
+  const keys = metric === "angle" ? ["position", ...(episode.series.target ? ["target"] : [])] : [metric];
+  const traces = keys.flatMap(key => [...activeJoints].map(j => ({
+    values: episode.series[key].map(row => row[j]), color: colors[j], dashed: key === "target",
+  })));
+  let min = Infinity, max = -Infinity;
+  for (const {values} of traces) {
+    for (const value of values) {
+      if (value === null) continue;
+      min = Math.min(min, value);
+      max = Math.max(max, value);
+    }
+  }
+  if (!Number.isFinite(min)) { min = -1; max = 1; }
+  const pad = max === min ? 1 : (max - min) * .09;
+  min -= pad; max += pad;
+  const y = value => top + graphHeight * (max - value) / (max - min);
+  ctx.fillStyle = "#fff0da";
+  episode.overheadValid.forEach((valid, i) => {
+    if (valid === false) ctx.fillRect(x(episode.time[i]), top,
+      Math.max(1, x(episode.time[i + 1] ?? tMax) - x(episode.time[i])), graphHeight);
+  });
+  ctx.font = '12px "Segoe UI", "Microsoft YaHei UI", sans-serif';
+  ctx.strokeStyle = "#e0e8ed";
+  ctx.fillStyle = "#536879";
+  ctx.textAlign = "right";
+  for (let i = 0; i <= 4; i++) {
+    const value = max - (max - min) * i / 4;
+    const line = y(value);
+    ctx.beginPath(); ctx.moveTo(left, line); ctx.lineTo(width - right, line); ctx.stroke();
+    ctx.fillText(value.toFixed(Math.abs(max - min) < 4 ? 2 : 1), left - 7, line + 4);
+  }
+  ctx.textAlign = "center";
+  for (let i = 0; i <= 5; i++) {
+    const time = tMax * i / 5;
+    const position = x(time);
+    ctx.beginPath(); ctx.moveTo(position, top); ctx.lineTo(position, height - bottom); ctx.stroke();
+    ctx.fillText(time.toFixed(1), position, height - 19);
+  }
+  ctx.fillText((episode.timeBasis === "capture" ? "实采时间" : "视频时间") + " / 秒", left + graphWidth / 2, height - 3);
+  for (const {values, color, dashed} of traces) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = dashed ? 1.3 : 1.7;
+    ctx.setLineDash(dashed ? [4, 4] : []);
+    ctx.beginPath();
+    let started = false;
+    values.forEach((value, i) => {
+      if (value === null) { started = false; return; }
+      if (started) ctx.lineTo(x(episode.time[i]), y(value));
+      else { ctx.moveTo(x(episode.time[i]), y(value)); started = true; }
+    });
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  if (episode.fault?.time != null) {
+    const point = x(episode.fault.time);
+    ctx.strokeStyle = "#bc2c36";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(point, top); ctx.lineTo(point, height - bottom); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#a22730";
+    ctx.textAlign = point > left + graphWidth / 2 ? "right" : "left";
+    const label = episode.fault.timeBasis === "最后留存帧" ? "最后留存帧" : "故障";
+    ctx.fillText(label, point + (ctx.textAlign === "right" ? -6 : 6), top + 13);
+  }
+  const hint = players.length ? "点击曲线可定位视频。" : "点击曲线可定位留存帧。";
+  byId("legend").textContent = metric === "angle" && episode.series.target
+    ? "实线为实测，虚线为下发目标。" + hint
+    : (labels[metric] || labels.position) + " · " + hint;
+  if (episode.count) showFrame(selectedFrame);
+}
+
+function seekFromPlot(event) {
+  if (!ready || graphWidth <= 0) return;
+  const fraction = (event.clientX - byId("chart").getBoundingClientRect().left - plotMargins.left) / graphWidth;
+  seekFrame(frameAt(episode.time, Math.max(0, Math.min(1, fraction)) * axisEnd(), true));
+}
+
+for (const [j, joint] of jointLabels.entries()) {
+  const angle = document.createElement("div");
+  const name = document.createElement("dt");
+  const value = document.createElement("dd");
+  name.textContent = joint;
+  value.textContent = "—";
+  angle.append(name, value);
+  angleCells.push(value);
+  byId("jointAngles").append(angle);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-pressed", "true");
+  button.title = joint;
+  const swatch = document.createElement("span");
+  swatch.className = "swatch";
+  swatch.style.background = colors[j];
+  button.append(swatch, "J" + (j + 1));
+  button.addEventListener("click", () => {
+    if (activeJoints.has(j)) activeJoints.delete(j);
+    else activeJoints.add(j);
+    button.setAttribute("aria-pressed", String(activeJoints.has(j)));
+    drawChart();
+  });
+  byId("jointFilters").append(button);
+}
+
+byId("refresh").addEventListener("click", refreshBatches);
+byId("batch").addEventListener("change", () => chooseBatch());
+byId("episode").addEventListener("change", loadEpisode);
+byId("play").addEventListener("click", togglePlayback);
+byId("prev").addEventListener("click", () => seekFrame(selectedFrame - 1));
+byId("next").addEventListener("click", () => seekFrame(selectedFrame + 1));
+byId("faultJump").addEventListener("click", () => seekFrame(frameAt(episode.time, episode.fault.time, true)));
+byId("speed").addEventListener("change", () => {
+  for (const {video} of players) video.playbackRate = Number(byId("speed").value);
+});
+byId("seek").addEventListener("input", () => seekFrame(frameAt(episode.time, Number(byId("seek").value), true)));
+byId("metric").addEventListener("change", drawChart);
+byId("chart").addEventListener("pointerdown", event => {
+  byId("chart").setPointerCapture(event.pointerId);
+  seekFromPlot(event);
+});
+byId("chart").addEventListener("pointermove", event => {
+  if (byId("chart").hasPointerCapture(event.pointerId)) seekFromPlot(event);
+});
+new ResizeObserver(drawChart).observe(byId("chart"));
+refreshBatches();
+</script>
+</body>
+</html>

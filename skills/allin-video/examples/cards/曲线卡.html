@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>曲线卡｜训练过程、随时间的变化</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 240px; }
+  svg { width: 100%; margin-top: 16px; display: block; } text { font-size: 38px; font-weight: 800; }
+</style>
+<!-- 一条或几条线逐段画出来，需要时在某一步立一根标记线。坐标按数据自动算。示例数字。（来自 Day46、Day47） -->
+<div class="card"><div class="title" id="title"></div><svg viewBox="0 0 800 500" id="svg"></svg></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '训多少步合适', UNIT = '步';
+  const LINES = [{ name: '训练误差', color: '#2563eb', points: [[1000, .110], [2000, .076], [4500, .049], [6000, .042]] },
+                 { name: '验证误差', color: '#e5484d', points: [[1000, .105], [2000, .105], [4500, .105], [6000, .106]] }];
+  const MARK = { x: 1000, text: '停在这', at: 2.2 };   // 不要标记线就写 null
+  window.CARD = { duration: 4.5, still: 4 };
+  $('#title').textContent = TITLE;
+  const all = LINES.flatMap(l => l.points), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const span = Math.max(...ys) - Math.min(...ys) || 1, low = Math.min(...ys) - span * .15, high = Math.max(...ys) + span * .2;
+  const X = x => 70 + (x - Math.min(...xs)) / (Math.max(...xs) - Math.min(...xs)) * 560, Y = y => 420 - (y - low) / (high - low) * 400;
+  $('#svg').innerHTML = `<path d="M40 10 V430 H790" fill="none" stroke="#1d1d1f" stroke-width="6"/>` + LINES.map(l => {
+    const [x, y] = l.points.at(-1);
+    return `<path class="line" pathLength="1" d="M${l.points.map(p => X(p[0]) + ' ' + Y(p[1])).join(' L')}" fill="none" stroke="${l.color}" stroke-width="10" stroke-linejoin="round"/>
+      <text class="name" x="${X(x) + 16}" y="${Y(y) + 12}" fill="${l.color}">${l.name}</text>`;
+  }).join('') + `<text x="40" y="480" fill="#6b7280">${Math.min(...xs)}</text><text x="640" y="480" text-anchor="end" fill="#6b7280">${Math.max(...xs)} ${UNIT}</text>`
+    + (MARK ? `<g id="mark"><path d="M${X(MARK.x)} 14 V430" stroke="#1d1d1f" stroke-width="7" stroke-dasharray="14 10"/><rect x="${X(MARK.x) + 14}" y="330" width="${MARK.text.length * 38 + 36}" height="70" rx="14"
+      fill="#ffd43b" stroke="#1d1d1f" stroke-width="5"/><text x="${X(MARK.x) + 32}" y="378">${MARK.text}</text></g>` : '');
+  window.setT = t => {
+    enter($('.card'), t);
+    $$('.line').forEach((e, i) => { const p = clamp((t - 0.3 - i * 0.3) / 1.2); e.style.opacity = p ? 1 : 0; e.style.strokeDasharray = `${p} 1`; });
+    $$('.name').forEach((e, i) => { e.style.opacity = progress(t, 1.5 + i * 0.3); });
+    if (MARK) $('#mark').style.opacity = progress(t, MARK.at);
+  };
+  setT(CARD.still);
+</script>
+</html>

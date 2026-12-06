@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>日历卡｜日期、倒计时</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  .card { top: 250px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 26px; text-align: center; }
+  .week { font-size: 36px; font-weight: 700; color: #8a8a93; }
+  .day { position: relative; height: 96px; border: 5px solid #1d1d1f; border-radius: 16px; font-size: 38px; font-weight: 800; display: grid; place-items: center; background: #fff; }
+  .day.exam { border-color: #e5484d; border-width: 8px; }
+  .legend { margin-top: 24px; font-size: 38px; font-weight: 700; text-align: center; }
+</style>
+<div class="card" id="card">
+  <div class="title">离考试还有几天</div>
+  <div class="grid" id="grid"></div>
+  <div class="legend" id="legend">红框那天考试</div>
+</div>
+<script src="card.js"></script>
+<script>
+  window.CARD = { duration: 4, still: 3.8 };
+  const TODAY = 3, EXAM = 16, grid = document.getElementById('grid');
+  '一二三四五六日'.split('').forEach(w => grid.insertAdjacentHTML('beforeend', `<div class="week">${w}</div>`));
+  const days = Array.from({ length: 21 }, (_, i) => {
+    grid.insertAdjacentHTML('beforeend', `<div class="day">${i + 1}</div>`);
+    return grid.lastElementChild;
+  });
+  window.setT = t => {
+    document.getElementById('card').style.transform = `scale(${pop(t, 0)})`;
+    const filled = Math.round(progress(t, 0.8, 1.4) * (EXAM - TODAY - 1));
+    days.forEach((day, i) => {
+      const n = i + 1;
+      day.style.background = n === TODAY && t > 0.5 ? '#ffd43b' : n > TODAY && n <= TODAY + filled ? '#c8e0ff' : '#fff';
+      day.classList.toggle('exam', n === EXAM && t > 2.2);
+    });
+    document.getElementById('legend').style.opacity = progress(t, 2.4);
+  };
+  setT(CARD.still);
+</script>
+</html>

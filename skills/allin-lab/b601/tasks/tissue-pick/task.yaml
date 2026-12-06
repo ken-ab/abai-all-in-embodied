@@ -1,0 +1,22 @@
+# 示例任务：拿起蓝色餐巾纸，放进黑色框里。
+#
+# 拿来练手正合适：纸巾软，夹不坏，放歪一点也算成功。
+# 要做自己的任务：python platform/new_task.py <名字> --title <中文标题> --instruction "<任务文本>"
+
+schema: 1
+name: tissue-pick
+title: 纸巾抓放
+instruction: 拿起蓝色餐巾纸，把它放进黑色框里     # 采集、训练、推理必须一字不差
+
+capture:
+  modes: [teach, follow]
+  default_mode: teach
+  prompts:
+    prepare: 合上从臂夹爪、把纸巾放到起始位置
+    teach_grip: 夹爪先用手张开，对准纸巾后按 A，电机限力合拢夹住；放进框里后按空格张开，抬起夹爪
+
+gripper:
+  grip_torque_nm: 0.8                    # 平台默认值
+
+inference:
+  action_horizon: 50                     # 写推理服务每次回的步数。连上以后以服务说的为准

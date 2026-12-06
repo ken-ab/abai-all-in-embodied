@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<rect width="880" height="330" fill="#fff"/>
+<path d="M170 164 L330 74" fill="none" stroke="#059669" stroke-width="4.208" stroke-linejoin="round" opacity="0.55"/>
+<path d="M510 74 L690 164" fill="none" stroke="#059669" stroke-width="4.208" stroke-linejoin="round" opacity="0.55"/>
+<g class="bx">
+<rect x="330" y="40" width="180" height="68" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="420" y="68.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">token A</text>
+<text x="420" y="89.9" font-size="13" fill="#6B7280" text-anchor="middle">K = (1, 0)　V = (10, 0)</text>
+</g>
+<text x="252" y="84" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">0.40</text>
+<path d="M170 164 L330 166" fill="none" stroke="#059669" stroke-width="2.584" stroke-linejoin="round" opacity="0.55"/>
+<path d="M510 166 L690 164" fill="none" stroke="#059669" stroke-width="2.584" stroke-linejoin="round" opacity="0.55"/>
+<g class="bx">
+<rect x="330" y="132" width="180" height="68" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="420" y="160.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">token B</text>
+<text x="420" y="181.9" font-size="13" fill="#6B7280" text-anchor="middle">K = (0, 1)　V = (0, 10)</text>
+</g>
+<text x="252" y="158" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">0.20</text>
+<path d="M170 164 L330 258" fill="none" stroke="#059669" stroke-width="4.208" stroke-linejoin="round" opacity="0.55"/>
+<path d="M510 258 L690 164" fill="none" stroke="#059669" stroke-width="4.208" stroke-linejoin="round" opacity="0.55"/>
+<g class="bx">
+<rect x="330" y="224" width="180" height="68" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="420" y="252.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">token C</text>
+<text x="420" y="273.9" font-size="13" fill="#6B7280" text-anchor="middle">K = (1, 1)　V = (5, 5)</text>
+</g>
+<text x="252" y="252" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">0.40</text>
+<g class="bx">
+<rect x="20" y="124" width="150" height="80" rx="8" fill="#EEF2FF" stroke="#A5B4FC"/>
+<text x="95" y="158.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">在问的 token</text>
+<text x="95" y="179.9" font-size="13" fill="#6B7280" text-anchor="middle">Q = (1, 0)</text>
+</g>
+<g class="bx">
+<rect x="690" y="124" width="170" height="80" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="775" y="158.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">它拿到的结果</text>
+<text x="775" y="179.9" font-size="13" fill="#6B7280" text-anchor="middle">(6.0, 4.0)</text>
+</g>
+<text x="252" y="314" font-size="13" fill="#6B7280" text-anchor="middle">Q 和每个 K 比，得到权重</text>
+<text x="600" y="314" font-size="13" fill="#6B7280" text-anchor="middle">按权重把 V 加起来</text>
+</svg>

@@ -1,0 +1,13 @@
+# 离线测试用的本机配置。不是任何真实电脑的，测试以外不要用。
+schema: 1
+name: test
+follower: {port: can0@1000000, id: test-arm}
+leader: {port: COM9, baudrate: 1000000, id: test-leader}
+cameras:
+  layouts:
+    - name: test
+      wrist: ['USB\VID_0000&PID_0001&MI_00\0&0&0&0000']
+      overhead: ['USB\VID_0000&PID_0002&MI_00\0&0&0&0000']
+web: {port: 11024}
+default_task: tissue-pick
+data_root: test-data

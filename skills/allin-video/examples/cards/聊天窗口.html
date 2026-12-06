@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>聊天窗口｜群聊、社群、私信</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 215px; height: 840px; padding: 26px 28px; }
+  .path { margin: 18px 0 16px; text-align: center; font-size: 36px; font-weight: 800; white-space: nowrap; } .path span { border: 5px solid #1d1d1f; border-radius: 16px; padding: 4px 18px; } .path span:last-child { background: #ffd43b; }
+  .win { position: absolute; left: 28px; right: 28px; top: 188px; bottom: 28px; border: 6px solid #1d1d1f; border-radius: 22px; overflow: hidden; background: #ededed; }
+  .bar { position: relative; z-index: 1; background: #1d1d1f; color: #fff; text-align: center; font-size: 40px; font-weight: 800; line-height: 84px; }
+  .list { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-end; }
+  .m { margin-top: 20px; background: #ffd43b; border: 5px solid #1d1d1f; border-radius: 18px; padding: 14px 24px; font-size: 44px; font-weight: 800; transform-origin: 100% 100%; overflow: hidden; }
+  .m.pic { padding: 0; background: #fff; } .m img { display: block; width: 300px; }
+</style>
+<!-- 上面一条进入路径，消息按口播弹出、往上滚。能放真实截图就放真实截图（image 写文件名），别编别人的话；头像和昵称打码。（来自 12-01） -->
+<div class="card"><div class="title" id="title"></div><div class="path" id="path"></div><div class="win"><div class="bar" id="bar"></div><div class="list" id="list"></div></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '粉丝群 👥', PATH = ['主页', '群聊', '群名'];
+  const MESSAGES = [{ text: '📰 最近的资讯', at: 0.6 }, { text: '📝 学习笔记', at: 1.3 }, { text: '🔬 实验进度', at: 2.0 }, { text: '📖 读论文的笔记', at: 2.7 }];   // 放截图：{ image: '文件名.jpg', at: 3 }
+  window.CARD = { duration: 4.5, still: 4 };
+  $('#title').textContent = TITLE; $('#bar').textContent = PATH.at(-1);
+  $('#path').innerHTML = PATH.map(p => `<span>${p}</span>`).join(' → ');
+  $('#list').innerHTML = MESSAGES.map(m => m.image ? `<div class="m pic"><img src="${m.image}"></div>` : `<div class="m">${m.text}</div>`).join('');
+  const heights = $$('.m').map(e => e.offsetHeight);
+  window.setT = t => {
+    enter($('.card'), t);
+    $$('.m').forEach((e, i) => {
+      const p = progress(t, MESSAGES[i].at, 0.25);   // 没到时间的不占地方，到了把上面的顶上去
+      e.style.height = heights[i] * p + 'px'; e.style.marginTop = 20 * p + 'px'; e.style.opacity = p; e.style.borderWidth = p ? '5px' : 0;
+      e.style.paddingTop = e.style.paddingBottom = m(e) * p + 'px'; e.style.transform = `scale(${0.8 + 0.2 * p})`;
+    });
+  };
+  const m = e => e.classList.contains('pic') ? 0 : 14;
+  setT(CARD.still);
+</script>
+</html>

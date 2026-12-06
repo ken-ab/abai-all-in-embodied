@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>公式拆解｜一个公式，每一项是什么意思</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 270px; padding-bottom: 46px; } .f { margin: 46px 0 34px; text-align: center; font: 600 62px/1.5 "Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; white-space: nowrap; }
+  .term { border: 6px solid transparent; border-radius: 16px; padding: 4px 12px; } .note div { text-align: center; font-size: 48px; font-weight: 800; line-height: 1.5; }
+</style>
+<!-- 一期只放一个公式。说到哪一项框哪一项，下面出一句白话。（来自 Day44） -->
+<div class="card"><div class="title" id="title"></div><div class="f" id="f"></div><div class="note" id="note"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '动作怎么改';   // 没有 note 的是运算符
+  const TERMS = [{ text: 'L =' }, { text: '−Q(s, a)', color: '#2563eb', note: '打的分，越高越好', at: 0.8 }, { text: '+' }, { text: 'β‖a − ã‖²', color: '#1f9d5b', note: '别离参考动作太远', at: 2.6 }];
+  window.CARD = { duration: 5, still: 4.2 };
+  const marked = TERMS.filter(x => x.note);
+  $('#title').textContent = TITLE;
+  $('#f').innerHTML = TERMS.map(x => x.note ? `<span class="term" style="color:${x.color}">${x.text}</span>` : ` ${x.text} `).join('');
+  $('#note').innerHTML = marked.map(x => `<div style="color:${x.color}">${x.note}</div>`).join('');
+  window.setT = t => {
+    enter($('.card'), t);
+    marked.forEach((x, i) => {
+      const on = t >= x.at && (i + 1 >= marked.length || t < marked[i + 1].at);
+      $$('.term')[i].style.borderColor = on ? '#e5484d' : 'transparent'; $$('.term')[i].style.background = on ? '#fff3bf' : 'transparent';
+      $$('#note div')[i].style.opacity = progress(t, x.at, 0.2);   // 讲过的留着
+    });
+  };
+  setT(CARD.still);
+</script>
+</html>

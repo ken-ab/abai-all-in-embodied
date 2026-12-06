@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>方格轮换｜分成几份、轮流做一件事</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 255px; } .g { display: grid; gap: 16px; margin-top: 30px; }
+  .g div { height: 94px; border: 5px solid #1d1d1f; border-radius: 14px; font-size: 36px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+</style>
+<!-- 例：5 份轮流，每次拿一份出来打分，其余训练。格子先排好，说到了再逐个点亮。（来自 12-03 试剪） -->
+<div class="card"><div class="title" id="title"></div><div class="g" id="g"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '交叉打分', PARTS = 5, REST = '训练', TURN = '打分', TURN_AT = 1.4;
+  window.CARD = { duration: 4, still: 3.6 };
+  $('#title').textContent = TITLE; $('#g').style.gridTemplateColumns = `repeat(${PARTS}, 1fr)`;
+  $('#g').innerHTML = `<div></div>`.repeat(PARTS * PARTS);
+  window.setT = t => {
+    enter($('.card'), t);
+    $$('#g div').forEach((e, i) => {
+      const row = Math.floor(i / PARTS), turn = row === i % PARTS, on = turn && t >= TURN_AT + row * 0.2;
+      e.style.opacity = progress(t, 0.1 + row * 0.12, 0.25); e.textContent = on ? TURN : REST;
+      e.style.background = on ? '#ffd43b' : '#cfe8ff'; e.style.transform = `scale(${on ? Math.max(1, pop(t, TURN_AT + row * 0.2)) : 1})`;
+    });
+  };
+  setT(CARD.still);
+</script>
+</html>

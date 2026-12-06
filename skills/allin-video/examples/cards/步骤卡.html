@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>步骤卡｜步骤、流程</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  .card { top: 250px; }
+  .step { display: flex; align-items: center; gap: 24px; margin-top: 26px; }
+  .no { flex: none; width: 72px; height: 72px; border-radius: 50%; background: #3b82f6; color: #fff; font-size: 40px; font-weight: 800;
+        display: grid; place-items: center; }
+  .arrow { margin: 14px 0 -12px 22px; font-size: 32px; color: #8a8a93; line-height: 1; }
+</style>
+<div class="card" id="card">
+  <div class="title">示教数据怎么变成策略</div>
+  <div class="step body" data-at="0.5"><span class="no">1</span><span>采集：手把手带机械臂做一遍</span></div>
+  <div class="arrow" data-at="1.4">↓</div>
+  <div class="step body" data-at="1.5"><span class="no">2</span><span>训练：让模型学「看到什么该怎么动」</span></div>
+  <div class="arrow" data-at="2.6">↓</div>
+  <div class="step body" data-at="2.7"><span class="no">3</span><span>推理：它自己看、自己动</span></div>
+</div>
+<script src="card.js"></script>
+<script>
+  window.CARD = { duration: 4, still: 3.8 };
+  const rows = [...document.querySelectorAll('[data-at]')];
+  window.setT = t => {
+    document.getElementById('card').style.transform = `scale(${pop(t, 0)})`;
+    rows.forEach(row => reveal(row, t, +row.dataset.at));
+  };
+  setT(CARD.still);
+</script>
+</html>

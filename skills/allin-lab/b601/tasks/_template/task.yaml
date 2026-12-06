@@ -1,0 +1,60 @@
+# 任务配置模板
+#
+# 新任务：python platform/new_task.py <名字> --title <中文标题> --instruction "<英文任务文本>"
+# 它会复制本目录，填好名字、标题和任务文本。也可以手动复制，再改标了「必改」的项。
+#
+# 一个任务目录里放这些文件（除 task.yaml 外都可以先没有，平台缺哪个就跳过对应功能）：
+#   task.yaml                 本文件
+#   README.md                 这个任务的操作约定：零件怎么摆、夹爪什么时候合、什么算成功
+#   camera-controls.yaml      两台相机的固定参数。在网页「相机参数」页调好后点保存，自动生成
+#   start-pose.json           从臂起始位。没有时用每批第一条开录时的姿态
+#   overhead-reference.jpg    俯视机位参考图 + 标志区域。没有时不提醒机位
+#   overhead-landmarks.json
+#   camera-brightness.json    两台相机的目标亮度。没有时不自动校准亮度
+#
+# 没写的项用平台默认值（platform/b601_task.py 的 TASK_DEFAULTS），所以只需要写和默认不同的。
+
+schema: 1
+name: my-new-task                        # 必改：和目录名一致（英文小写加短横线）
+title: 新任务                            # 必改：网页标题
+instruction: Do the task.                # 必改：给模型的任务文本。采集、训练、推理必须一字不差
+started: 2026-01-01                      # 必改
+
+capture:
+  modes: [teach, follow]                 # teach 拖动示教 / follow 主从遥操作，可只留一个
+  default_mode: teach
+                                         # 录像放哪由本机配置 rig/*.yaml 决定：<data_root>/my-new-task
+  prompts:
+    prepare: 合上从臂夹爪、摆好零件       # 可改：每条开始前要做的准备
+    teach_grip: 夹爪先用手张开，对准零件后按 A，电机限力合拢夹住；放好后按空格张开，抬起夹爪
+                                         # 可改：拖动模式下夹爪怎么用
+
+start_pose: start-pose.json
+return_path:
+  j2_waypoint_deg: 45.0                  # 回位第一段 J2 先抬到这里，避免扫到桌上的东西；按工装高度改
+
+gripper:
+  grip_torque_nm: 0.8                    # 可能要改：按零件软硬定。太大零件会弹出，太小拿不稳
+  teach_label: {closed_deg: 0.0, open_deg: 100.0, open_above_deg: 75.0}
+
+cameras:
+  controls: camera-controls.yaml
+  brightness_targets: camera-brightness.json
+  view_reference: {image: overhead-reference.jpg, landmarks: overhead-landmarks.json}
+
+inference:                               # 「模型推理」连你自己的推理服务，怎么接见 docs/接入推理服务.md
+  checkpoint: null                       # 只是给人看的备注：这个任务现在用的是哪个模型
+  ssh_host: null                         # 推理服务在别的机器上时，填它在 ~/.ssh/config 里的名字，平台自动建隧道；服务就在本机时留空
+  remote_port: 8001                      # 那台机器上推理服务的端口
+  server: {host: 127.0.0.1, port: 8766}  # 本机这一头的端口
+  action_horizon: 50                     # 写推理服务每次回的步数。连上以后以服务说的为准
+  executor:
+    execute_ticks: 25
+    crossfade_ticks: 8
+    # arm_max_step_deg: [1.2, 4.0, 1.8, 3.6, 1.4, 1.2]   # 每拍限速，只是保险。按自己示教数据每拍动作变化的 99.9 分位定
+    # gripper_max_step_deg: 18.0
+    rtc: true
+  # image_prep:                          # 只在训练时裁过或遮过画面才要写。名字和服务端元数据里的 image_prep 一致
+  #   my-crop-v1: {module: my_image.py, overhead_patch: null}   # 训练用的那份处理代码，原样放进本目录；
+  #                                      # 要有 prep_overhead(rgb, patch) 和 prep_wrist(rgb)，都返回 224×224
+

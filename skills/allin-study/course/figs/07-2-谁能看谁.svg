@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<rect width="880" height="340" fill="#fff"/>
+<text x="395" y="26" font-size="14" fill="#111827" text-anchor="middle" font-weight="700">被看的</text>
+<text x="168" y="60" font-size="14" fill="#111827" text-anchor="end" font-weight="700">在看的</text>
+<text x="168" y="133" font-size="14" fill="#111827" text-anchor="end">图和指令</text>
+<text x="300" y="60" font-size="14" fill="#111827" text-anchor="middle">图和指令</text>
+<rect x="190" y="72" width="217" height="109" fill="#FED7AA" stroke="#E5E7EB"/>
+<text x="299" y="132" font-size="13" fill="#111827" text-anchor="middle">能看</text>
+<text x="440" y="60" font-size="14" fill="#111827" text-anchor="middle">状态</text>
+<rect x="410" y="72" width="57" height="109" fill="#F9FAFB" stroke="#E5E7EB"/>
+<text x="439" y="132" font-size="13" fill="#9CA3AF" text-anchor="middle">看不到</text>
+<text x="535" y="60" font-size="14" fill="#111827" text-anchor="middle">动作块</text>
+<rect x="470" y="72" width="127" height="109" fill="#F9FAFB" stroke="#E5E7EB"/>
+<text x="534" y="132" font-size="13" fill="#9CA3AF" text-anchor="middle">看不到</text>
+<text x="168" y="207" font-size="14" fill="#111827" text-anchor="end">状态</text>
+<rect x="190" y="184" width="217" height="33" fill="#FED7AA" stroke="#E5E7EB"/>
+<text x="299" y="206" font-size="13" fill="#111827" text-anchor="middle">能看</text>
+<rect x="410" y="184" width="57" height="33" fill="#A7F3D0" stroke="#E5E7EB"/>
+<text x="439" y="206" font-size="13" fill="#111827" text-anchor="middle">能看</text>
+<rect x="470" y="184" width="127" height="33" fill="#F9FAFB" stroke="#E5E7EB"/>
+<text x="534" y="206" font-size="13" fill="#9CA3AF" text-anchor="middle">看不到</text>
+<text x="168" y="264" font-size="14" fill="#111827" text-anchor="end">动作块</text>
+<rect x="190" y="220" width="217" height="75" fill="#FED7AA" stroke="#E5E7EB"/>
+<text x="299" y="263" font-size="13" fill="#111827" text-anchor="middle">能看</text>
+<rect x="410" y="220" width="57" height="75" fill="#A7F3D0" stroke="#E5E7EB"/>
+<text x="439" y="263" font-size="13" fill="#111827" text-anchor="middle">能看</text>
+<rect x="470" y="220" width="127" height="75" fill="#A7F3D0" stroke="#E5E7EB"/>
+<text x="534" y="263" font-size="13" fill="#111827" text-anchor="middle">能看</text>
+<rect x="640" y="78" width="16" height="16" fill="#FED7AA"/>
+<text x="664" y="91" font-size="14" fill="#111827" text-anchor="start">图和指令的 K、V：</text>
+<text x="664" y="112" font-size="13" fill="#6B7280" text-anchor="start">10 步里不变，存一份反复用</text>
+<rect x="640" y="136" width="16" height="16" fill="#A7F3D0"/>
+<text x="664" y="149" font-size="14" fill="#111827" text-anchor="start">动作块里的 50 步：</text>
+<text x="664" y="170" font-size="13" fill="#6B7280" text-anchor="start">互相都能看，第 1 步也能看第 50 步</text>
+<rect x="640" y="194" width="16" height="16" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="664" y="207" font-size="14" fill="#111827" text-anchor="start">图和指令看不到动作：</text>
+<text x="664" y="228" font-size="13" fill="#6B7280" text-anchor="start">动作怎么变，它们都不受影响</text>
+<text x="190" y="330" font-size="13" fill="#6B7280" text-anchor="start">示意图，格子的大小没有按真实的 token 数画。</text>
+</svg>

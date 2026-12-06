@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>提示词窗口｜提示词、代码、命令</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 255px; background: #16181d; color: #e6e6e6; padding: 0 0 44px; overflow: hidden; }
+  .bar { background: #2b2f38; height: 84px; display: flex; align-items: center; gap: 14px; padding: 0 28px; font-size: 36px; font-weight: 700; }
+  .bar i { width: 24px; height: 24px; border-radius: 50%; background: #ff5f57; } .bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; margin-right: 16px; }
+  .line { margin: 30px 22px 0; padding: 16px 14px; border: 6px solid transparent; border-radius: 18px; }
+  .line small { display: block; font-size: 36px; font-weight: 700; color: #9aa3b2; margin-bottom: 6px; }
+  .line code { font: 700 46px/1.35 Consolas, Menlo, "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
+</style>
+<!-- 唯一用深色底的卡，像真的终端。等宽字，一行行打出来，说到哪行框哪行。长句会自动换行。（来自 Day47） -->
+<div class="card"><div class="bar"><i></i><i></i><i></i><span id="title"></span></div><div id="lines"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '传给模型的提示词';
+  const LINES = [{ label: '任务', text: 'Put the bolt into the hole.', at: 0.4, typing: 1.4 },
+                 { label: '标签', text: 'Advantage: positive', at: 2.2, typing: 0.8, frame: 3.4 }];   // frame：第几秒框起来
+  window.CARD = { duration: 5, still: 4.5 };
+  $('#title').textContent = TITLE;
+  $('#lines').innerHTML = LINES.map(l => `<div class="line"><small>${l.label}</small><code></code></div>`).join('');
+  window.setT = t => {
+    enter($('.card'), t);
+    $$('.line').forEach((e, i) => {
+      const l = LINES[i], k = l.frame === undefined ? 0 : progress(t, l.frame);
+      e.style.opacity = progress(t, l.at - 0.2, 0.2);
+      e.querySelector('code').textContent = l.text.slice(0, Math.round(l.text.length * clamp((t - l.at) / l.typing))) || '\u00a0';
+      e.style.borderColor = `rgba(255,212,59,${k})`; e.style.background = `rgba(255,212,59,${k * 0.14})`;
+    });
+  };
+  setT(CARD.still);
+</script>
+</html>

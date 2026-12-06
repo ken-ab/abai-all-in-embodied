@@ -1,0 +1,52 @@
+.workspace-nav{display:flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px}
+.workspace-nav a{display:block;padding:6px 13px;border-radius:5px;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:14px}
+.workspace-nav a[aria-current=page]{background:#e2efeb;color:#12594d;font-weight:650}
+.audit-link{align-self:center;font-size:12px;line-height:1.5;color:#12644c}
+#alignTools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px;color:var(--muted);font-size:13px}
+.capture-page{height:100vh;height:100dvh;overflow:hidden}
+.capture-page main{display:flex;flex-direction:column;gap:12px;width:100%;max-width:none;height:100%;min-height:0;padding:12px 18px 16px}
+.capture-page .header{flex:0 0 auto;margin:0;align-items:center}
+.capture-page h1{font-size:23px}.capture-page h2{font-size:15px}
+.capture-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,24%,370px);gap:12px;flex:1;min-height:0}
+.terminal-card{min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid #243a3d;border-radius:9px;overflow:hidden;background:#142328;color:#e6efed}
+.terminal-title,.terminal-footer{display:flex;align-items:center;gap:10px;padding:8px 14px;flex:0 0 auto;background:#1b3034}
+.terminal-title{border-bottom:1px solid #344a4d;min-height:38px}
+#phase{font-size:12px;color:#b0c6c3}.terminal-title button{margin-left:auto}
+.terminal-title button,.terminal-footer button{background:transparent;color:#d5e4df;border:1px solid #48605e;border-radius:4px;min-height:24px;padding:2px 7px;font-size:12px}
+.terminal-screen{display:flex;flex:1 1 0;flex-direction:column;cursor:text;overflow:auto;min-height:0;padding:12px 15px;color:#e6efed;font:clamp(13px,1.05vw,17px)/1.48 Consolas,"Microsoft YaHei UI",monospace;scrollbar-color:#506366 #142328}
+.terminal-screen:focus-within{box-shadow:inset 2px 0 #66a899}
+#consoleLog{flex:none;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#commandForm{display:flex;align-items:baseline;gap:8px;padding:2px 0 4px}
+#commandForm span{color:#77d4b3}#command{width:100%;min-width:0;color:#eef8f4;background:transparent;font:inherit;border:0;outline:0;padding:0;caret-color:#9bf0ca}
+#command::placeholder{color:#94aaa6;font-size:.92em}#command:focus-visible{outline:0}
+.terminal-footer{min-height:32px;justify-content:space-between;border-top:1px solid #344a4d;padding-block:4px;flex-wrap:wrap}
+#keys{display:flex;gap:5px;flex-wrap:wrap}#reply{color:#bfd2ce;font-size:12px}
+.camera-column{min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;align-self:start;max-height:100%}
+.feed-card{display:flex;flex-direction:column;gap:5px;min-width:0;min-height:0;padding:7px;border:1px solid var(--line);background:#fff;border-radius:7px}
+.feed-heading,.drift-row,.ref-heading{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.signal,.alignment-line{font-size:12px;color:var(--muted)}.signal.online,.alignment-line.good{color:#176649}.alignment-line.warn{color:#9b471a}
+.live-stage{position:relative;width:100%;aspect-ratio:4/3;max-height:clamp(40px,calc(50vh - 108px),300px);overflow:hidden;background:#142724}
+.live-stage img{width:100%;height:100%;display:block;object-fit:contain}
+.feed-mask{position:absolute;inset:0;display:grid;place-content:center;background:#1b302eee;color:#fff;text-align:center;font-size:12px;padding:6px}
+.drift-row{flex-wrap:wrap}.drift-row button{padding:0;border:0;min-height:21px;background:transparent;color:var(--accent);text-decoration:underline;font-size:12px}
+#reference{width:min(1020px,95vw);max-height:90vh;padding:16px;border:1px solid var(--line);border-radius:9px;color:inherit}
+#reference::backdrop{background:#06191999}.ref-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.ref-pair img,.ref-pair canvas{width:100%;aspect-ratio:4/3;display:block;background:#182c2b}
+.ref-pair figcaption,#reference p{font-size:13px;color:var(--muted);margin-top:5px}
+@media(max-width:800px){.capture-page main{padding:8px;gap:8px}.capture-layout{gap:7px;grid-template-columns:minmax(0,1fr) minmax(110px,26%)}.terminal-title,.terminal-footer{padding-inline:8px}.terminal-screen{padding:8px}.feed-card{padding:5px}.drift-row{gap:2px}.capture-page .workspace-nav a{padding:5px 7px}.terminal-footer{gap:3px}}
+/* Phone held upright (the 「手机」 QR code opens this same page): cameras on top, the terminal and big keys below. */
+@media(max-width:640px){
+  .capture-page{height:auto;overflow:auto}
+  .capture-page main{height:auto;padding:8px;gap:8px}
+  .capture-page .header{flex-wrap:wrap;gap:6px}.capture-page h1{font-size:19px}
+  .header-tools{width:100%;justify-content:flex-start}
+  .capture-layout{display:flex;flex-direction:column;gap:8px}
+  .camera-column{order:-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:none;align-self:stretch}
+  .live-stage{max-height:none}
+  .terminal-card{min-height:55vh}
+  .terminal-title{flex-wrap:wrap}
+  .terminal-screen{font-size:13px;max-height:42vh}
+  #launcher{flex-wrap:wrap}#program,#launcher button{min-height:38px;font-size:15px}
+  #keys{gap:8px}#keys button{min-height:46px;font-size:15px;padding:6px 12px;touch-action:manipulation}
+}
+@media(max-height:490px){.capture-page main{gap:5px;padding-block:5px}.camera-column{gap:4px}.feed-card{padding:3px;gap:2px}.terminal-footer{padding-block:2px}.live-stage{max-height:clamp(30px,calc(50dvh - 79px),150px)}}

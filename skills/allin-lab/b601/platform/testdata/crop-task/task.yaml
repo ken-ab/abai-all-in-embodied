@@ -1,0 +1,8 @@
+# 离线测试用的任务：模型训练时裁过俯视画面，推理要用同一份处理代码。
+schema: 1
+name: crop-task
+title: 测试任务
+instruction: Put the part on the plate.
+inference:
+  image_prep:
+    test-crop-v1: {module: crop.py, overhead_patch: patch.png}

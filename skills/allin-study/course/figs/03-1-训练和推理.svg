@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<defs><marker id="a059669" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="aEA580C" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker></defs>
+<rect width="880" height="372" fill="#fff"/>
+<path d="M60 266.5 L390 266.5" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="271.5" font-size="13" fill="#6B7280" text-anchor="end">−1</text>
+<path d="M60 211.5 L390 211.5" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="216.5" font-size="13" fill="#6B7280" text-anchor="end">0</text>
+<path d="M60 156.5 L390 156.5" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="161.5" font-size="13" fill="#6B7280" text-anchor="end">1</text>
+<path d="M60 101.5 L390 101.5" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="106.5" font-size="13" fill="#6B7280" text-anchor="end">2</text>
+<path d="M60 74 L60 294 L390 294" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="60" y="314" font-size="13" fill="#6B7280" text-anchor="middle">0</text>
+<text x="159" y="314" font-size="13" fill="#6B7280" text-anchor="middle">0.3</text>
+<text x="390" y="314" font-size="13" fill="#6B7280" text-anchor="middle">1</text>
+<text x="225" y="335" font-size="13" fill="#6B7280" text-anchor="middle">生成时间 t</text>
+<text x="52" y="62" font-size="13" fill="#6B7280" text-anchor="start">动作的值</text>
+<text x="225" y="40" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">训练：答案已知，只问一个点</text>
+<path d="M60 266.5 L390 101.5" fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M159 217 L264.6 164.2" fill="none" stroke="#EA580C" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#aEA580C)"/>
+<path d="M159 217 L271.2 175.9" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<circle cx="60" cy="266.5" r="6" fill="#4F46E5"/>
+<circle cx="390" cy="101.5" r="6" fill="#EA580C"/>
+<circle cx="159" cy="217" r="5" fill="#111827"/>
+<text x="72" y="286.5" font-size="13" fill="#4F46E5" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">噪声 −1</text>
+<text x="378" y="93.5" font-size="13" fill="#EA580C" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">真实动作 2</text>
+<text x="169" y="239" font-size="13" fill="#111827" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">t = 0.3 时在 −0.1</text>
+<text x="254.6" y="154.2" font-size="13" fill="#EA580C" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">答案：3</text>
+<text x="281.2" y="187.9" font-size="13" fill="#059669" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">网络说：2.2</text>
+<path d="M510 266.5 L840 266.5" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="502" y="271.5" font-size="13" fill="#6B7280" text-anchor="end">−1</text>
+<path d="M510 211.5 L840 211.5" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="502" y="216.5" font-size="13" fill="#6B7280" text-anchor="end">0</text>
+<path d="M510 156.5 L840 156.5" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="502" y="161.5" font-size="13" fill="#6B7280" text-anchor="end">1</text>
+<path d="M510 101.5 L840 101.5" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="502" y="106.5" font-size="13" fill="#6B7280" text-anchor="end">2</text>
+<path d="M510 74 L510 294 L840 294" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="510" y="314" font-size="13" fill="#6B7280" text-anchor="middle">0</text>
+<text x="675" y="314" font-size="13" fill="#6B7280" text-anchor="middle">0.5</text>
+<text x="840" y="314" font-size="13" fill="#6B7280" text-anchor="middle">1</text>
+<text x="675" y="335" font-size="13" fill="#6B7280" text-anchor="middle">生成时间 t</text>
+<text x="502" y="62" font-size="13" fill="#6B7280" text-anchor="start">动作的值</text>
+<text x="675" y="40" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">推理：从噪声出发，问 10 次，走 10 步</text>
+<path d="M510 266.5 L543 250" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<path d="M543 250 L576 233.5" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<path d="M576 233.5 L609 217" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<path d="M609 217 L642 200.5" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<path d="M642 200.5 L675 184" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<path d="M675 184 L708 167.5" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<path d="M708 167.5 L741 151" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<path d="M741 151 L774 134.5" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<path d="M774 134.5 L807 118" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<path d="M807 118 L840 101.5" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<circle cx="543" cy="250" r="3" fill="#059669"/>
+<circle cx="576" cy="233.5" r="3" fill="#059669"/>
+<circle cx="609" cy="217" r="3" fill="#059669"/>
+<circle cx="642" cy="200.5" r="3" fill="#059669"/>
+<circle cx="675" cy="184" r="3" fill="#059669"/>
+<circle cx="708" cy="167.5" r="3" fill="#059669"/>
+<circle cx="741" cy="151" r="3" fill="#059669"/>
+<circle cx="774" cy="134.5" r="3" fill="#059669"/>
+<circle cx="807" cy="118" r="3" fill="#059669"/>
+<circle cx="510" cy="266.5" r="6" fill="#4F46E5"/>
+<circle cx="840" cy="101.5" r="6" fill="#059669"/>
+<text x="522" y="286.5" font-size="13" fill="#4F46E5" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">随机抽一个噪声</text>
+<text x="826" y="91.5" font-size="13" fill="#059669" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">走到这里就是输出的动作</text>
+<text x="60" y="360" font-size="13" fill="#6B7280" text-anchor="start">这里画的是一个数。真实的动作块有几百个数，每个数都这样走，而且是一起走。</text>
+</svg>

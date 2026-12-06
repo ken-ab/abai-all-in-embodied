@@ -1,0 +1,16 @@
+# Seeed's LeRobot workflow with Python 3.12 on Windows.
+# setup.cmd installs this into <repo>\.venv-lerobot when no such Python is found. Needs Git (packages from GitHub).
+lerobot[core_scripts] @ git+https://github.com/Seeed-Projects/lerobot.git@4aaff99be4a1d81568c08c8f0296b41b40c99ec4
+lerobot-robot-seeed-b601==1.0.5
+lerobot-teleoperator-rebot-arm-102 @ git+https://github.com/Seeed-Projects/lerobot-teleoperator-rebot-arm-102.git@8514914a645f6f5cb23e941d12ceaf85bc6e5c79
+motorbridge==0.5.6
+motorbridge-smart-servo==0.0.4
+# Used by the platform directly; most come with LeRobot already, listed so nothing is missed.
+psutil==7.2.2
+pyserial==3.5
+PyYAML==6.0.3
+av==15.1.0
+pyarrow==26.0.1
+pillow==12.3.0
+msgpack==1.1.0            # model inference client (b601_policy_client.py)
+websockets==15.0.1        # model inference client

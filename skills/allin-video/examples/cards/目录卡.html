@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>目录卡｜一共几件事、现在讲到第几件</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 270px; } .item { display: flex; align-items: center; gap: 22px; margin-top: 18px; padding: 18px 20px; border-radius: 18px; font-size: 46px; font-weight: 800; }
+  .item u { flex: none; width: 66px; height: 66px; border-radius: 50%; border: 5px solid currentColor; text-decoration: none; font-size: 38px; display: flex; align-items: center; justify-content: center; }
+</style>
+<!-- 讲到哪一条亮哪一条，其余变灰。长视频里可以隔一段再出现一次。（来自 Day44） -->
+<div class="card"><div class="title" id="title"></div><div id="items"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '一共三个公式', ITEMS = [['编码器和解码器的', 0.6], ['打分网络的', 1.8], ['动作网络的', 3.0]];   // 文字、第几秒讲到
+  window.CARD = { duration: 4.5, still: 2.6 };
+  $('#title').textContent = TITLE;
+  $('#items').innerHTML = ITEMS.map(([text], i) => `<div class="item"><u>${i + 1}</u><span>${text}</span></div>`).join('');
+  window.setT = t => {
+    enter($('.card'), t);
+    const now = ITEMS.filter(x => t >= x[1]).length - 1;
+    $$('.item').forEach((e, i) => { e.style.background = i === now ? '#fff3bf' : 'transparent'; e.style.color = i === now ? '#1d1d1f' : '#b4b8c0'; });
+  };
+  setT(CARD.still);
+</script>
+</html>

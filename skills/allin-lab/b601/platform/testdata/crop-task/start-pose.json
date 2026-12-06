@@ -1,0 +1,13 @@
+{
+  "created": "2026-01-01T00:00:00",
+  "note": "测试用",
+  "pose_deg": {
+    "shoulder_pan": -0.2,
+    "shoulder_lift": 0.0,
+    "elbow_flex": -0.1,
+    "wrist_flex": -2.0,
+    "wrist_yaw": -0.5,
+    "wrist_roll": 6.0,
+    "gripper": 5.0
+  }
+}

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<rect width="880" height="372" fill="#fff"/>
+<path d="M60 60 L60 300 L390 300" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="225" y="341" font-size="13" fill="#6B7280" text-anchor="middle">z 的第 1 个数</text>
+<text x="52" y="48" font-size="13" fill="#6B7280" text-anchor="start">z 的第 2 个数</text>
+<text x="225" y="26" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">普通自编码器：一个点一个坑</text>
+<ellipse cx="225" cy="180" rx="37.5" ry="37.5" fill="#4F46E5" opacity="0.07"/>
+<ellipse cx="225" cy="180" rx="75" ry="75" fill="#4F46E5" opacity="0.07"/>
+<circle cx="124.2" cy="123.1" r="3.2" fill="#EA580C"/>
+<circle cx="135.3" cy="130" r="3.2" fill="#EA580C"/>
+<circle cx="130.4" cy="129.8" r="3.2" fill="#EA580C"/>
+<circle cx="137.9" cy="115" r="3.2" fill="#EA580C"/>
+<circle cx="139.4" cy="119.3" r="3.2" fill="#EA580C"/>
+<circle cx="133.6" cy="118" r="3.2" fill="#EA580C"/>
+<circle cx="126.8" cy="115.4" r="3.2" fill="#EA580C"/>
+<circle cx="123.7" cy="118.4" r="3.2" fill="#EA580C"/>
+<circle cx="135.4" cy="115.9" r="3.2" fill="#EA580C"/>
+<circle cx="308.8" cy="91.9" r="3.2" fill="#B45309"/>
+<circle cx="311.6" cy="108.5" r="3.2" fill="#B45309"/>
+<circle cx="312.2" cy="108.1" r="3.2" fill="#B45309"/>
+<circle cx="308.9" cy="107.1" r="3.2" fill="#B45309"/>
+<circle cx="323.4" cy="104.9" r="3.2" fill="#B45309"/>
+<circle cx="312.3" cy="101" r="3.2" fill="#B45309"/>
+<circle cx="323.4" cy="106.3" r="3.2" fill="#B45309"/>
+<circle cx="307.5" cy="90.2" r="3.2" fill="#B45309"/>
+<circle cx="302.5" cy="107.2" r="3.2" fill="#B45309"/>
+<circle cx="255.3" cy="256.3" r="3.2" fill="#F59E0B"/>
+<circle cx="245.6" cy="284.6" r="3.2" fill="#F59E0B"/>
+<circle cx="255.2" cy="273.1" r="3.2" fill="#F59E0B"/>
+<circle cx="248.9" cy="267.2" r="3.2" fill="#F59E0B"/>
+<circle cx="252.6" cy="268.3" r="3.2" fill="#F59E0B"/>
+<circle cx="248.7" cy="262.3" r="3.2" fill="#F59E0B"/>
+<circle cx="260.3" cy="269.8" r="3.2" fill="#F59E0B"/>
+<circle cx="248.5" cy="265.6" r="3.2" fill="#F59E0B"/>
+<circle cx="254.1" cy="276.2" r="3.2" fill="#F59E0B"/>
+<circle cx="225" cy="179.2" r="7" fill="#fff" stroke="#DC2626" stroke-width="1.8"/>
+<text x="239" y="185" font-size="13" fill="#DC2626" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">抽到这里，周围什么都没有</text>
+<path d="M510 60 L510 300 L840 300" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="675" y="341" font-size="13" fill="#6B7280" text-anchor="middle">z 的第 1 个数</text>
+<text x="502" y="48" font-size="13" fill="#6B7280" text-anchor="start">z 的第 2 个数</text>
+<text x="675" y="26" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">VAE：每个数据占一片，挤在一起</text>
+<ellipse cx="675" cy="180" rx="37.5" ry="37.5" fill="#4F46E5" opacity="0.07"/>
+<ellipse cx="675" cy="180" rx="75" ry="75" fill="#4F46E5" opacity="0.07"/>
+<ellipse cx="632.1" cy="143.3" rx="20" ry="20" fill="#EA580C" opacity="0.14"/>
+<circle cx="632.1" cy="143.3" r="3.2" fill="#EA580C"/>
+<ellipse cx="637.9" cy="161.9" rx="20" ry="20" fill="#EA580C" opacity="0.14"/>
+<circle cx="637.9" cy="161.9" r="3.2" fill="#EA580C"/>
+<ellipse cx="642.7" cy="158" rx="20" ry="20" fill="#EA580C" opacity="0.14"/>
+<circle cx="642.7" cy="158" r="3.2" fill="#EA580C"/>
+<ellipse cx="639.3" cy="183.6" rx="20" ry="20" fill="#EA580C" opacity="0.14"/>
+<circle cx="639.3" cy="183.6" r="3.2" fill="#EA580C"/>
+<ellipse cx="666.9" cy="154.8" rx="20" ry="20" fill="#EA580C" opacity="0.14"/>
+<circle cx="666.9" cy="154.8" r="3.2" fill="#EA580C"/>
+<ellipse cx="625.6" cy="144.3" rx="20" ry="20" fill="#EA580C" opacity="0.14"/>
+<circle cx="625.6" cy="144.3" r="3.2" fill="#EA580C"/>
+<ellipse cx="644.2" cy="157.3" rx="20" ry="20" fill="#EA580C" opacity="0.14"/>
+<circle cx="644.2" cy="157.3" r="3.2" fill="#EA580C"/>
+<ellipse cx="655.9" cy="127" rx="20" ry="20" fill="#EA580C" opacity="0.14"/>
+<circle cx="655.9" cy="127" r="3.2" fill="#EA580C"/>
+<ellipse cx="648.1" cy="136.1" rx="20" ry="20" fill="#EA580C" opacity="0.14"/>
+<circle cx="648.1" cy="136.1" r="3.2" fill="#EA580C"/>
+<ellipse cx="744.6" cy="169.4" rx="20" ry="20" fill="#B45309" opacity="0.14"/>
+<circle cx="744.6" cy="169.4" r="3.2" fill="#B45309"/>
+<ellipse cx="702.4" cy="145.1" rx="20" ry="20" fill="#B45309" opacity="0.14"/>
+<circle cx="702.4" cy="145.1" r="3.2" fill="#B45309"/>
+<ellipse cx="683.7" cy="159.2" rx="20" ry="20" fill="#B45309" opacity="0.14"/>
+<circle cx="683.7" cy="159.2" r="3.2" fill="#B45309"/>
+<ellipse cx="731" cy="141.5" rx="20" ry="20" fill="#B45309" opacity="0.14"/>
+<circle cx="731" cy="141.5" r="3.2" fill="#B45309"/>
+<ellipse cx="719.8" cy="181.2" rx="20" ry="20" fill="#B45309" opacity="0.14"/>
+<circle cx="719.8" cy="181.2" r="3.2" fill="#B45309"/>
+<ellipse cx="747.7" cy="148.2" rx="20" ry="20" fill="#B45309" opacity="0.14"/>
+<circle cx="747.7" cy="148.2" r="3.2" fill="#B45309"/>
+<ellipse cx="722.7" cy="148.9" rx="20" ry="20" fill="#B45309" opacity="0.14"/>
+<circle cx="722.7" cy="148.9" r="3.2" fill="#B45309"/>
+<ellipse cx="683.6" cy="175" rx="20" ry="20" fill="#B45309" opacity="0.14"/>
+<circle cx="683.6" cy="175" r="3.2" fill="#B45309"/>
+<ellipse cx="691.5" cy="129.7" rx="20" ry="20" fill="#B45309" opacity="0.14"/>
+<circle cx="691.5" cy="129.7" r="3.2" fill="#B45309"/>
+<ellipse cx="665.7" cy="218.9" rx="20" ry="20" fill="#F59E0B" opacity="0.14"/>
+<circle cx="665.7" cy="218.9" r="3.2" fill="#F59E0B"/>
+<ellipse cx="674.7" cy="207.9" rx="20" ry="20" fill="#F59E0B" opacity="0.14"/>
+<circle cx="674.7" cy="207.9" r="3.2" fill="#F59E0B"/>
+<ellipse cx="686.6" cy="212" rx="20" ry="20" fill="#F59E0B" opacity="0.14"/>
+<circle cx="686.6" cy="212" r="3.2" fill="#F59E0B"/>
+<ellipse cx="658.9" cy="258" rx="20" ry="20" fill="#F59E0B" opacity="0.14"/>
+<circle cx="658.9" cy="258" r="3.2" fill="#F59E0B"/>
+<ellipse cx="681.4" cy="212" rx="20" ry="20" fill="#F59E0B" opacity="0.14"/>
+<circle cx="681.4" cy="212" r="3.2" fill="#F59E0B"/>
+<ellipse cx="698.1" cy="217" rx="20" ry="20" fill="#F59E0B" opacity="0.14"/>
+<circle cx="698.1" cy="217" r="3.2" fill="#F59E0B"/>
+<ellipse cx="669.1" cy="210.1" rx="20" ry="20" fill="#F59E0B" opacity="0.14"/>
+<circle cx="669.1" cy="210.1" r="3.2" fill="#F59E0B"/>
+<ellipse cx="654.3" cy="229.7" rx="20" ry="20" fill="#F59E0B" opacity="0.14"/>
+<circle cx="654.3" cy="229.7" r="3.2" fill="#F59E0B"/>
+<ellipse cx="662.9" cy="211.7" rx="20" ry="20" fill="#F59E0B" opacity="0.14"/>
+<circle cx="662.9" cy="211.7" r="3.2" fill="#F59E0B"/>
+<circle cx="675" cy="179.2" r="7" fill="#fff" stroke="#DC2626" stroke-width="1.8"/>
+<text x="735" y="272" font-size="13" fill="#DC2626" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">抽到哪都有人教过</text>
+<path d="M741 258 L683 190" fill="none" stroke="#DC2626" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="60" y="362" font-size="13" fill="#6B7280" text-anchor="start">示意图。三种深浅的橙色是三类数据，浅蓝色的圆是标准高斯，生成时从那里抽 z。</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 344" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<defs><marker id="a6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker><marker id="a9CA3AF" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9CA3AF"/></marker></defs>
+<rect width="880" height="344" fill="#fff"/>
+<g class="bx">
+<rect x="10" y="70" width="120" height="64" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="70" y="107.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">画面、指令</text>
+</g>
+<path d="M130 102 L168 102" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="170" y="52" width="150" height="100" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="245" y="86.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">VLA 大模型</text>
+<text x="245" y="107.4" font-size="13" fill="#6B7280" text-anchor="middle">已经会做个大概</text>
+<text x="245" y="128.4" font-size="13" fill="#6B7280" text-anchor="middle">冻住，不再训</text>
+</g>
+<path d="M320 76 L378 62" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M320 128 L378 150" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="380" y="30" width="170" height="62" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="465" y="55.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">参考动作</text>
+<text x="465" y="76.9" font-size="13" fill="#6B7280" text-anchor="middle">50 步里取前 10 步</text>
+</g>
+<g class="bx">
+<rect x="380" y="120" width="170" height="62" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="465" y="145.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">中间特征</text>
+<text x="465" y="166.9" font-size="13" fill="#6B7280" text-anchor="middle">几百个向量</text>
+</g>
+<path d="M465 182 L465 220" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="380" y="222" width="170" height="62" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="465" y="247.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">RL Token</text>
+<text x="465" y="268.9" font-size="13" fill="#6B7280" text-anchor="middle">压成 1 个向量</text>
+</g>
+<path d="M550 61 L628 108" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M550 253 L628 152" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="170" y="222" width="150" height="62" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="245" y="258.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">关节状态</text>
+</g>
+<path d="M245 284 L245 322 L600 322 L600 176 L628 160" fill="none" stroke="#9CA3AF" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#a9CA3AF)"/>
+<g class="bx">
+<rect x="630" y="88" width="110" height="88" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="685" y="116.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">Actor</text>
+<text x="685" y="137.4" font-size="13" fill="#6B7280" text-anchor="middle">小网络</text>
+<text x="685" y="158.4" font-size="13" fill="#6B7280" text-anchor="middle">在真机上训</text>
+</g>
+<path d="M740 132 L770 132" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="772" y="98" width="100" height="68" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="822" y="126.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">10 步动作</text>
+<text x="822" y="147.9" font-size="13" fill="#6B7280" text-anchor="middle">真的执行</text>
+</g>
+<g class="bx">
+<rect x="640" y="238" width="232" height="62" rx="8" fill="#fff" stroke="#9CA3AF" stroke-dasharray="5 4"/>
+<text x="756" y="263.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">Critic：打分</text>
+<text x="756" y="284.9" font-size="13" fill="#6B7280" text-anchor="middle">只在训练时有，教 Actor 改</text>
+</g>
+<path d="M685 238 L685 178" fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#a9CA3AF)"/>
+<path d="M822 166 L822 236" fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#a9CA3AF)"/>
+</svg>

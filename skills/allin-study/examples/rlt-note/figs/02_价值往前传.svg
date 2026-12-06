@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 170" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+  <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C2410C"/></marker></defs>
+  <rect width="880" height="170" fill="#fff"/>
+  <g class="bx"><rect x="10" y="14" width="250" height="100" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+    <text x="135" y="42" text-anchor="middle" font-weight="700">第 1 包：调整角度</text>
+    <text x="135" y="68" text-anchor="middle" font-size="14">当场奖励 0</text>
+    <text x="135" y="95" text-anchor="middle" font-size="14" fill="#C2410C">价值 0 + 0.9 × 0.9 = 0.81</text></g>
+  <g class="bx"><rect x="315" y="14" width="250" height="100" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+    <text x="440" y="42" text-anchor="middle" font-weight="700">第 2 包：对准插孔</text>
+    <text x="440" y="68" text-anchor="middle" font-size="14">当场奖励 0</text>
+    <text x="440" y="95" text-anchor="middle" font-size="14" fill="#C2410C">价值 0 + 0.9 × 1 = 0.90</text></g>
+  <g class="bx"><rect x="620" y="14" width="250" height="100" rx="8" fill="#F0FDF4" stroke="#86EFAC"/>
+    <text x="745" y="42" text-anchor="middle" font-weight="700">第 3 包：插进去了</text>
+    <text x="745" y="68" text-anchor="middle" font-size="14">当场奖励 1</text>
+    <text x="745" y="95" text-anchor="middle" font-size="14" fill="#C2410C">价值 1.00</text></g>
+  <g stroke="#C2410C" stroke-width="1.8" fill="none">
+    <path d="M620 64 H569" marker-end="url(#b)"/><path d="M315 64 H264" marker-end="url(#b)"/>
+  </g>
+  <text x="440" y="150" text-anchor="middle" font-size="14" fill="#374151">人只在终点判一次成败，前面每一包的价值都能往回算出来。</text>
+</svg>

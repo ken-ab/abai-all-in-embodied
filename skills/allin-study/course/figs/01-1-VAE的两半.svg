@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 304" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<defs><marker id="a4F46E5" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4F46E5"/></marker><marker id="a6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker><marker id="a9CA3AF" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9CA3AF"/></marker></defs>
+<rect width="880" height="304" fill="#fff"/>
+<path d="M118 132 L148 132" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M260 132 L290 132" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M422 132 L468 132" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M535 64 L535 94" fill="none" stroke="#4F46E5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a4F46E5)"/>
+<path d="M600 132 L638 132" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M750 132 L778 132" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M357 168 L357 204" fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#a9CA3AF)"/>
+<path d="M828 164 L828 204" fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#a9CA3AF)"/>
+<path d="M63 164 L63 286 L757 286 L757 260" fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#a9CA3AF)"/>
+<g class="bx">
+<rect x="8" y="100" width="110" height="64" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="63" y="137.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">数据 x = 3</text>
+</g>
+<g class="bx">
+<rect x="150" y="96" width="110" height="72" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="205" y="126.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">编码器</text>
+<text x="205" y="147.9" font-size="13" fill="#6B7280" text-anchor="middle">网络</text>
+</g>
+<g class="bx">
+<rect x="292" y="96" width="130" height="72" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="357" y="126.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">μ = 1.2</text>
+<text x="357" y="147.9" font-size="13" fill="#6B7280" text-anchor="middle">σ = 0.5</text>
+</g>
+<g class="bx">
+<rect x="470" y="14" width="130" height="48" rx="8" fill="#EEF2FF" stroke="#A5B4FC"/>
+<text x="535" y="43.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">噪声 ε = 0.6</text>
+</g>
+<g class="bx">
+<rect x="470" y="96" width="130" height="72" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="535" y="126.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">z = 1.5</text>
+<text x="535" y="147.9" font-size="13" fill="#6B7280" text-anchor="middle">1.2 + 0.5 × 0.6</text>
+</g>
+<g class="bx">
+<rect x="640" y="96" width="110" height="72" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="695" y="126.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">解码器</text>
+<text x="695" y="147.9" font-size="13" fill="#6B7280" text-anchor="middle">网络</text>
+</g>
+<g class="bx">
+<rect x="780" y="100" width="94" height="64" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="827" y="137.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">重建 2.8</text>
+</g>
+<g class="bx">
+<rect x="272" y="206" width="170" height="52" rx="8" fill="#fff" stroke="#9CA3AF" stroke-dasharray="5 4"/>
+<text x="357" y="226.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">KL = 1.04</text>
+<text x="357" y="247.9" font-size="13" fill="#6B7280" text-anchor="middle">离标准高斯有多远</text>
+</g>
+<g class="bx">
+<rect x="686" y="206" width="188" height="52" rx="8" fill="#fff" stroke="#9CA3AF" stroke-dasharray="5 4"/>
+<text x="780" y="226.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">重建误差 = 0.04</text>
+<text x="780" y="247.9" font-size="13" fill="#6B7280" text-anchor="middle">还原得像不像</text>
+</g>
+<text x="8" y="38" font-size="13" fill="#6B7280" text-anchor="start">训练时用整条；生成时只留 z 和解码器，</text>
+<text x="8" y="58" font-size="13" fill="#6B7280" text-anchor="start">z 直接从标准高斯里抽。</text>
+</svg>

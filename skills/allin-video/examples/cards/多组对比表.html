@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>多组对比表｜三组以上，每组两三个数</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 225px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0 14px; margin-top: 14px; table-layout: fixed; }
+  th { font-size: 36px; font-weight: 800; color: #6b7280; }
+  td { text-align: center; font-size: 56px; font-weight: 900; background: #f3f4f6; padding: 20px 0; border: 5px solid #1d1d1f; border-width: 5px 0; }
+  td:first-child { border-left-width: 5px; border-radius: 20px 0 0 20px; font-size: 44px; color: #fff; } td:last-child { border-right-width: 5px; border-radius: 0 20px 20px 0; }
+  .stamp { display: table; margin: 18px auto 0; border: 10px solid #e5484d; color: #e5484d; border-radius: 24px; font-size: 80px; font-weight: 900; line-height: 1.1; padding: 10px 34px; }
+</style>
+<!-- 一行一组，说到哪组出哪组，最后盖一个口播里的结论章。示例数字。（来自 Day47） -->
+<div class="card"><div class="title" id="title"></div><table id="table"></table><div class="stamp" id="stamp"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '同一个模型，换三种标签', HEAD = ['标签', '动作误差', '夹爪误差'], STAMP = '没有什么区别';
+  const ROWS = [{ name: '好动作', color: '#1f9d5b', values: ['1.051°', '1.543°'], at: 0.4 },
+                { name: '坏动作', color: '#e5484d', values: ['1.050°', '1.542°'], at: 0.9 },
+                { name: '不加标签', color: '#6b7280', values: ['1.048°', '1.542°'], at: 1.4 }];
+  const NUMBERS_AT = 2.1, STAMP_AT = 3.2;
+  window.CARD = { duration: 5, still: 4.5 };
+  $('#title').textContent = TITLE; $('#stamp').textContent = STAMP;
+  $('#table').innerHTML = `<tr>${HEAD.map(h => `<th>${h}</th>`).join('')}</tr>` +
+    ROWS.map(r => `<tr class="row"><td style="background:${r.color}">${r.name}</td>${r.values.map(v => `<td class="v">${v}</td>`).join('')}</tr>`).join('');
+  window.setT = t => {
+    enter($('.card'), t);
+    $$('.row').forEach((e, i) => reveal(e, t, ROWS[i].at));
+    $$('.v').forEach((e, i) => { e.style.color = `rgba(29,29,31,${progress(t, NUMBERS_AT + Math.floor(i / ROWS[0].values.length) * 0.16)})`; });
+    $('#stamp').style.transform = `rotate(-4deg) scale(${pop(t, STAMP_AT)})`;
+  };
+  setT(CARD.still);
+</script>
+</html>

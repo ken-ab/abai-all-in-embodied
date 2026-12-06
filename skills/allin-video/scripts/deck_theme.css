@@ -1,0 +1,63 @@
+/* 讲解 PPT 的版式：左边内容面板，右边章节进度，右下角留给人像。画布 1920×1080。 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; position: relative; background: var(--bg); color: var(--fg); font-family: var(--font); }
+
+.panel { position: absolute; left: 20px; top: 14px; width: 1458px; height: 951px; border-radius: 16px; border: 1px solid #2a2a27; background-color: #1a1a19;
+  background-image: linear-gradient(#1d1d1c 1.5px, transparent 1.5px), linear-gradient(90deg, #1d1d1c 1.5px, transparent 1.5px); background-size: 24px 24px; }
+.title { position: absolute; left: 93px; top: 60px; width: 1272px; height: 96px; line-height: 96px; font-size: 62px; font-weight: 800; letter-spacing: 1px; white-space: nowrap; overflow: hidden; }
+.body { position: absolute; left: 93px; top: 196px; width: 1272px; height: 730px; display: flex; flex-direction: column; gap: 30px; }
+.body > * { flex-shrink: 0; }
+
+/* 右侧栏 */
+.side { position: absolute; left: 1514px; top: 8px; width: 390px; }
+.brand { font-size: 26px; color: var(--accent); white-space: nowrap; overflow: hidden; }
+.ep { font-size: 36px; line-height: 1.35; margin-top: 4px; font-weight: 500; }
+.chs { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.chs div { display: flex; align-items: center; gap: 16px; font-size: 30px; color: #8c8b82; }
+.chs i { width: 8px; height: 36px; border-radius: 4px; background: #3d3d38; }
+.chs .on { color: var(--fg); }
+.chs .on i { background: var(--accent); }
+.sub { margin-top: 26px; font-size: 26px; color: var(--accent); }
+
+/* 放别人片段时，人像位置的出处卡 */
+.clip { position: absolute; left: 1514px; top: 598px; width: 390px; }
+.clip .tag { display: inline-block; border: 2px solid var(--accent); border-radius: 6px; padding: 4px 16px; font-size: 26px; color: var(--accent); }
+.clip .who { margin-top: 24px; font-size: 46px; line-height: 1.35; white-space: nowrap; overflow: hidden; }
+.clip .what { margin-top: 6px; font-size: 26px; line-height: 1.4; color: #c9c8c2; }
+.clip .src { margin-top: 10px; font-size: 23px; color: #a9a8a0; }
+
+/* 正文可以用的零件 */
+.key { font-size: 34px; line-height: 1.4; font-weight: 700; color: var(--accent); margin-top: auto; }
+.lbl { font-size: 28px; color: var(--accent); font-weight: 700; }
+.dim { color: #a9a8a0; }
+.y { color: var(--accent); font-weight: 700; }
+.katex { white-space: nowrap; }
+.small-note { font-size: 24px; line-height: 1.5; color: #a9a8a0; }
+.mid { margin-top: auto; margin-bottom: auto; } /* 内容少时，把这一块放到上下居中 */
+.fig { display: flex; justify-content: center; }
+.fig svg, .fig img { max-width: 100%; height: auto; display: block; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 18px; }
+
+ul.big { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+ul.big li { position: relative; padding-left: 30px; font-size: 31px; line-height: 1.45; }
+ul.big li::before { content: ''; position: absolute; left: 0; top: 18px; width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.cards.n2 { grid-template-columns: repeat(2, 1fr); }
+.card { background: #222220; border: 1.5px solid #34342f; border-left: 7px solid var(--accent); border-radius: 12px; padding: 26px 28px; }
+.card .h { font-size: 34px; font-weight: 800; }
+.card .p { font-size: 26px; line-height: 1.5; color: #c9c8c2; margin-top: 10px; }
+.card .num { font-size: 50px; font-weight: 800; color: var(--accent); margin-top: 8px; white-space: nowrap; }
+
+.note { background: #222220; border: 1.5px solid #34342f; border-radius: 12px; padding: 20px 24px; font-size: 27px; line-height: 1.5; color: #e6e5e1; }
+.math { font-size: 30px; background: #20201e; border: 1.5px solid #34342f; border-radius: 12px; padding: 8px 20px; text-align: center; }
+.math .katex-display { margin: 14px 0; }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 29px; }
+.tbl th, .tbl td { padding: 18px; border: 1px solid #2f2f2b; line-height: 1.4; text-align: left; }
+.tbl th { background: #242422; color: #c9c8c2; font-weight: 700; }
+.tbl.small { font-size: 26px; }
+.tbl.small th, .tbl.small td { padding: 13px 16px; }
+
+.end { font-size: 48px; line-height: 1.8; font-weight: 700; margin-top: 60px; }

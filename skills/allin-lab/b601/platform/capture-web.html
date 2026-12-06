@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>现场采集 · B601</title>
+  <link rel="stylesheet" href="/record-library.css"><link rel="stylesheet" href="/capture-web.css">
+  <script src="/capture-web.js" defer></script>
+</head>
+<body class="capture-page"><main>
+  <header class="header">
+    <h1>{{TASK_TITLE}}</h1>
+    <div class="header-tools"><button id="phone" type="button" title="手机扫码，在手机上打开这一页">📱 手机</button>
+    <nav class="workspace-nav" aria-label="工作区"><a href="/">数据回看</a><a href="/capture" aria-current="page">现场采集</a><a href="/camera">相机参数</a></nav></div>
+  </header>
+  <div class="capture-layout">
+    <section class="terminal-card" aria-label="采集终端">
+      <div class="terminal-title"><h2>采集终端</h2><span id="phase">连接中</span>
+        <span id="launcher" hidden><select id="program" aria-label="采集方式"><option value="teach">拖动示教</option><option value="follow">主从遥操作</option><option value="rollout">模型推理（可接管）</option><option value="rollout-dry">模型推理（空跑，不上电）</option></select>
+        <button id="start" type="button">开始采集</button></span></div>
+      <div class="terminal-screen" id="terminalScreen">
+        <pre id="consoleLog" aria-label="终端输出">正在读取本机采集终端…</pre>
+        <form id="commandForm"><span aria-hidden="true">›</span><input id="command" aria-label="直接输入终端命令" maxlength="5" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="等待终端" readonly></form>
+      </div>
+      <div class="terminal-footer"><div id="keys" aria-label="当前可用按键"></div><span id="reply" role="status"></span></div>
+    </section>
+    <aside class="camera-column" aria-label="双路相机">
+      <article class="feed-card"><div class="feed-heading"><h2>顶视</h2><span id="overheadStatus" class="signal">等待画面</span></div>
+        <div class="live-stage"><img id="overhead" alt="顶视实时画面"><span class="feed-mask" id="overheadMask">等待相机</span></div>
+        <div class="drift-row"><span class="alignment-line" id="alignment" role="status">正在定位</span><span class="alignment-line" id="light" role="status" title="俯视画面亮度和目标的差别，±10% 以内算正常"></span><button id="showReference" type="button">机位对照</button></div>
+      </article>
+      <article class="feed-card"><div class="feed-heading"><h2>腕视</h2><span id="wristStatus" class="signal">等待画面</span></div>
+        <div class="live-stage"><img id="wrist" alt="腕部实时画面"><span class="feed-mask" id="wristMask">等待相机</span></div>
+      </article>
+    </aside>
+  </div>
+  <div class="alert-stack">
+  <div id="cameraAlert" class="drift-alert" role="alert" hidden>
+    <div class="drift-body"><strong>俯视相机没有画面，模型已停</strong><p>从臂带力停在原地，不会自己动。检查相机的 USB 线；画面恢复后在终端按 Enter 接着做，没恢复就按 Q 带力回位，再重开采集程序。</p></div>
+  </div>
+  <div id="driftAlert" class="drift-alert" role="alert" hidden>
+    <div class="drift-body"><strong id="driftTitle">俯视相机机位不对</strong><p id="driftText"></p></div>
+    <button type="button" id="driftOpen">打开机位对照</button>
+    <button type="button" id="driftSnooze">暂时忽略</button>
+  </div>
+  <div id="lightAlert" class="drift-alert light-alert" role="alert" hidden>
+    <div class="drift-body"><strong id="lightTitle">画面亮度变了</strong><p id="lightText"></p></div>
+    <button type="button" id="lightSnooze">暂时忽略</button>
+  </div>
+  </div>
+  <dialog id="reference" aria-labelledby="referenceTitle">
+    <div class="ref-heading"><h2 id="referenceTitle">俯视机位对照</h2><form method="dialog"><button type="submit">关闭</button></form></div>
+    <div class="ref-pair"><figure><canvas id="referenceThen" width="640" height="480"></canvas><figcaption>参考机位 · 青框是你在任务里框的固定标志</figcaption></figure><figure><canvas id="referenceNow" width="640" height="480"></canvas><figcaption>现在 · 青色虚框是参考位置，橙色实框是标志现在的位置</figcaption></figure></div>
+    <p id="referenceText">调相机支架，让橙色框回到青色虚框上；两框重合、上方提示消失即可。</p>
+  </dialog>
+  <dialog id="phoneDialog" aria-labelledby="phoneTitle">
+    <div class="ref-heading"><h2 id="phoneTitle">用手机打开这一页</h2><form method="dialog"><button type="submit">关闭</button></form></div>
+    <div id="phoneBody"></div>
+    <p class="phone-hint">手机和电脑连同一个 Wi-Fi（或者电脑连手机热点），用手机相机扫码。手机上就是这一页，按钮一样能按。</p>
+  </dialog>
+  <style>
+    .alert-stack{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;
+      gap:8px;width:min(820px,94vw);pointer-events:none}
+    .drift-alert{display:flex;flex-wrap:wrap;align-items:center;pointer-events:auto;
+      gap:10px;padding:12px 16px;border:2px solid #c0392b;border-radius:10px;background:#fff1ef;
+      color:#7d1d14;box-shadow:0 8px 28px #0003}
+    .drift-alert[hidden]{display:none}
+    .light-alert{border-color:#b7791f;background:#fff8e6;color:#6b4508}
+    .drift-alert .drift-body{flex:1 1 320px;min-width:0}.drift-alert strong{font-size:16px}.drift-alert p{margin:4px 0 0;font-size:13px;line-height:1.6}
+    .drift-alert button{white-space:nowrap}
+    #driftOpen{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:650}
+    #referenceText{font-size:14px;color:inherit}
+    .terminal-title h2,#phase,#launcher button{white-space:nowrap}
+    #launcher{margin-left:auto;display:inline-flex;gap:6px;align-items:center}
+    #launcher[hidden]{display:none}
+    #launcher button{margin-left:0;background:#2f8f7a;border-color:#2f8f7a;color:#fff;font-weight:650;padding:3px 12px;font-size:13px}
+    #program{background:#24393d;color:#e6f1ee;border:1px solid #48605e;border-radius:4px;min-height:26px;font-size:13px;padding:1px 6px}
+    #referenceText.warn{color:#9b2c1f;font-weight:650}
+    .header-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    #phone{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 13px;font-size:14px;color:#12594d;font-weight:650}
+    #phone[hidden]{display:none}
+    #phoneDialog{width:min(460px,94vw);padding:16px;border:1px solid var(--line);border-radius:9px;color:inherit;text-align:center}
+    #phoneDialog::backdrop{background:#06191999}
+    #phoneBody img{width:min(300px,70vw);image-rendering:pixelated;display:block;margin:12px auto 8px}
+    #phoneBody .url{font:600 18px Consolas,monospace;user-select:all;word-break:break-all}
+    #phoneBody .more,#phoneBody .note,.phone-hint{font-size:13px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+    #phoneBody .note{color:#9b471a}
+  </style>
+</main></body></html>

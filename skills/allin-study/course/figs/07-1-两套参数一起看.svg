@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 392" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<defs><marker id="a059669" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="a6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker><marker id="aEA580C" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker></defs>
+<rect width="880" height="392" fill="#fff"/>
+<g class="bx">
+<rect x="10" y="30" width="150" height="56" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="85" y="52.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">三路相机</text>
+<text x="85" y="73.9" font-size="13" fill="#6B7280" text-anchor="middle">图像编码器 → 768 个</text>
+</g>
+<g class="bx">
+<rect x="10" y="100" width="150" height="56" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="85" y="122.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">一句指令</text>
+<text x="85" y="143.9" font-size="13" fill="#6B7280" text-anchor="middle">几十个 token</text>
+</g>
+<g class="bx">
+<rect x="10" y="226" width="150" height="56" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="85" y="248.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">关节状态</text>
+<text x="85" y="269.9" font-size="13" fill="#6B7280" text-anchor="middle">1 个 token</text>
+</g>
+<g class="bx">
+<rect x="10" y="296" width="150" height="56" rx="8" fill="#EEF2FF" stroke="#A5B4FC"/>
+<text x="85" y="318.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">带噪的动作块</text>
+<text x="85" y="339.9" font-size="13" fill="#6B7280" text-anchor="middle">50 个 token</text>
+</g>
+<path d="M160 58 L228 76" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M160 128 L228 110" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M160 254 L228 272" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M160 324 L228 306" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="230" y="44" width="330" height="98" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="395" y="77.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">大模型</text>
+<text x="395" y="98.4" font-size="13" fill="#6B7280" text-anchor="middle">PaliGemma，约 30 亿参数，宽 2048</text>
+<text x="395" y="119.4" font-size="13" fill="#6B7280" text-anchor="middle">一轮推理只跑 1 遍</text>
+</g>
+<g class="bx">
+<rect x="230" y="240" width="330" height="98" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="395" y="273.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">动作专家</text>
+<text x="395" y="294.4" font-size="13" fill="#6B7280" text-anchor="middle">从头训，约 3 亿参数，宽 1024</text>
+<text x="395" y="315.4" font-size="13" fill="#6B7280" text-anchor="middle">一轮推理跑 10 遍</text>
+</g>
+<path d="M395 142 L395 238" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#aEA580C)"/>
+<text x="408" y="182" font-size="14" fill="#EA580C" text-anchor="start" font-weight="700">每一层都把 K、V 给动作专家看</text>
+<text x="408" y="204" font-size="13" fill="#6B7280" text-anchor="start">反过来不行，所以只用算一次、存着</text>
+<path d="M560 289 L618 289" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="620" y="258" width="110" height="62" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="675" y="283.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">速度 v</text>
+<text x="675" y="304.9" font-size="13" fill="#6B7280" text-anchor="middle">50 步各一个</text>
+</g>
+<path d="M730 289 L768 289" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="770" y="258" width="102" height="62" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="821" y="283.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">走一小步</text>
+<text x="821" y="304.9" font-size="13" fill="#6B7280" text-anchor="middle">改动作块</text>
+</g>
+<path d="M821 320 L821 374 L85 374 L85 354" fill="none" stroke="#059669" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a059669)"/>
+<text x="470" y="366" font-size="13" fill="#059669" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">重复 10 次，第 10 次的动作块拿去执行</text>
+</svg>

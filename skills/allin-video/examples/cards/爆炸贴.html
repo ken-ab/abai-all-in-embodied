@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>爆炸贴｜全片情绪最高的那一个词</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.b { position: absolute; left: 290px; width: 430px; height: 302px; transform-origin: 50% 50%; } svg { display: block; width: 100%; overflow: visible; }
+  text { font-weight: 900; font-size: 190px; paint-order: stroke fill; }
+</style>
+<!-- 一期最多用一次，两到四个字。CENTER 是中心的高度：真人全屏 1345（下巴和字幕中间），竖框 1535（字幕下面）。（来自 Day44） -->
+<div class="b"><svg viewBox="0 0 940 660"><polygon points="824,330 738,375 797,445 703,462 720,542 614,512 605,607 522,550 470,630 417,555 335,607 317,525 220,542 236,463 143,445 214,373 116,330 208,286 143,215 243,202 220,118 315,134 335,53 420,116 470,30 521,111 605,53 619,140 720,118 699,201 797,215 745,284" fill="#1d1d1f" fill-opacity=".28" transform="translate(12 16)"/><polygon points="824,330 738,375 797,445 703,462 720,542 614,512 605,607 522,550 470,630 417,555 335,607 317,525 220,542 236,463 143,445 214,373 116,330 208,286 143,215 243,202 220,118 315,134 335,53 420,116 470,30 521,111 605,53 619,140 720,118 699,201 797,215 745,284" fill="#ffd43b" stroke="#1d1d1f" stroke-width="14" stroke-linejoin="miter"/>
+  <text id="word" x="470" y="398" text-anchor="middle" fill="#e5484d" stroke="#fff" stroke-width="26"></text></svg></div>
+<script src="card.js"></script>
+<script>
+const WORD = '看懂了', CENTER = 1345;
+  window.CARD = { duration: 1.6, still: 0.9 };
+  $('.b').style.top = CENTER - 151 + 'px'; $('#word').textContent = WORD; $('#word').style.fontSize = Math.min(210, 520 / WORD.length) + 'px';
+  window.setT = t => { $('.b').style.transform = `rotate(${-6 + Math.sin(t * 9) * 1.5 * clamp(1 - t)}deg) scale(${pop(t, 0)})`; $('.b').style.opacity = clamp((CARD.duration - t) / 0.16); };
+  setT(CARD.still);
+</script>
+</html>

@@ -1,0 +1,125 @@
+name: test
+
+# 仓库私有时只能手动跑，省 Actions 分钟数；公开以后每次提交都跑。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      only_b601:
+        description: 只跑机械臂平台那一项
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: (github.event_name == 'workflow_dispatch' && !inputs.only_b601) || (github.event_name != 'workflow_dispatch' && !github.event.repository.private)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: FFmpeg 和中文字体（Linux）
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk fonts-noto-color-emoji
+      - name: FFmpeg（Mac）
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg-full
+      - name: FFmpeg（Windows）
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: 发布检查
+        run: python tools/check_release.py
+      - name: 敏感信息扫描的测试
+        run: python -m unittest discover tools -v
+      - name: allin-lab 安装脚本
+        working-directory: skills/allin-lab
+        run: python -m unittest -v
+      - name: allin-video 环境检查
+        run: python skills/allin-video/scripts/doctor.py
+      - name: allin-video
+        working-directory: skills/allin-video
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+          python -m unittest discover tests -v
+      - name: allin-video 示例全流程
+        run: python skills/allin-video/examples/demo/run_demo.py --out demo-out --no-server
+      - name: 笔记和讲解 PPT 的依赖
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.allin"
+          cp skills/allin-study/scripts/package.json "$HOME/.allin/"
+          cd "$HOME/.allin" && npm install --no-audit --no-fund && npx playwright install chromium
+      - name: allin-study
+        run: node --test skills/allin-study/tests/smoke.test.mjs
+      - name: allin-video 讲解 PPT
+        run: node --test skills/allin-video/tests/deck.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-${{ matrix.os }}
+          path: |
+            demo-out/验收
+            demo-out/卡片/总览.png
+            demo-out/output
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # 机械臂平台只在 Windows 上用，固定 Python 3.12。照新用户的走法：装到新文件夹，用 setup.cmd 从零装 LeRobot 和厂家插件，再跑离线测试。
+  b601:
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 装到一个新文件夹
+        shell: pwsh
+        run: python skills/allin-lab/scripts/install_platform.py "$env:RUNNER_TEMP/我的 b601"
+      - name: setup.cmd --check 在没装环境时只报告
+        shell: pwsh
+        run: |
+          cd "$env:RUNNER_TEMP/我的 b601"
+          cmd /c "echo Y| .\setup.cmd --check"
+          if (Test-Path .venv-lerobot) { throw "--check 不该装东西" }
+          exit 0
+      # 不带 --check 才会问装不装，这里替人答 Y。带 --help 是让它装完只打印用法：没有人坐在前面回答后面的问题。
+      - name: setup.cmd 从零装 Python 库
+        shell: pwsh
+        run: |
+          cd "$env:RUNNER_TEMP/我的 b601"
+          cmd /c "echo Y| .\setup.cmd --help"
+          & .\.venv-lerobot\Scripts\python.exe -c "import cv2, lerobot, lerobot_robot_seeed_b601, motorbridge; print('lerobot', lerobot.__version__)"
+      - name: setup.cmd --check（没有硬件，只检查）
+        shell: pwsh
+        run: |
+          cd "$env:RUNNER_TEMP/我的 b601"
+          cmd /c "echo.| .\setup.cmd --check"
+          exit 0
+      - name: 平台的离线测试
+        shell: pwsh
+        run: |
+          cd "$env:RUNNER_TEMP/我的 b601/platform"
+          & ..\.venv-lerobot\Scripts\python.exe -m unittest discover -p "test_*.py" -v

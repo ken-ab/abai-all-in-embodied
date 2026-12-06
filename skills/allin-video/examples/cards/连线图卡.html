@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>连线图卡｜输入是什么、有没有用到</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 225px; height: 800px; }
+  .in { position: absolute; left: 40px; width: 290px; height: 104px; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 800;
+        border: 6px solid #1d1d1f; border-radius: 20px; background: #cfe8ff; } .lost { background: #ffd9da; }
+  .out { position: absolute; right: 42px; top: 290px; width: 250px; height: 320px; background: #1d1d1f; color: #fff; border-radius: 36px; display: flex; align-items: center;
+         justify-content: center; text-align: center; font-size: 64px; font-weight: 900; }
+  svg { position: absolute; left: 0; top: 0; } .x { position: absolute; left: 418px; font-size: 92px; line-height: 104px; font-weight: 900; }
+</style>
+<!-- 左边几个输入连到右边。用到的画绿线，没用到的断在半路打叉。（来自 Day47） -->
+<div class="card"><div class="title" id="title"></div><svg width="850" height="786" id="svg"></svg><div id="items"></div><div class="out" id="out"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '它学到了什么', OUT = '模型';
+  const INPUTS = [{ name: '标签', used: false, at: 0.4 }, { name: '状态', used: true, at: 1.4 }, { name: '动作', used: true, at: 1.9 }, { name: '语言', used: true, at: 2.4 }];
+  window.CARD = { duration: 4.5, still: 4 };
+  $('#title').textContent = TITLE; $('#out').textContent = OUT;
+  const rowTop = i => 160 + i * (590 / INPUTS.length);
+  $('#items').innerHTML = INPUTS.map((n, i) => `<div class="in ${n.used ? '' : 'lost'}" style="top:${rowTop(i)}px">${n.name}</div>${n.used ? '' : `<div class="x red" style="top:${rowTop(i)}px">✗</div>`}`).join('');
+  $('#svg').innerHTML = INPUTS.map((n, i) => { const y = rowTop(i) + 52; return `<path class="w" pathLength="1" fill="none" stroke-width="12" stroke="${n.used ? '#1f9d5b' : '#e5484d'}"
+    d="${n.used ? `M336 ${y} C 450 ${y} 440 450 552 450` : `M336 ${y} H 416`}"/>`; }).join('');
+  window.setT = t => {
+    enter($('.card'), t); $('#out').style.opacity = progress(t, 0.1);
+    $$('.in').forEach((e, i) => reveal(e, t, INPUTS[i].at));
+    $$('.w').forEach((e, i) => { const p = progress(t, INPUTS[i].at + 0.15); e.style.opacity = p ? 1 : 0; e.style.strokeDasharray = `${p} 1`; });
+    $$('.x').forEach((e, i) => { e.style.transform = `scale(${pop(t, INPUTS.filter(n => !n.used)[i].at + 0.45)})`; });
+  };
+  setT(CARD.still);
+</script>
+</html>

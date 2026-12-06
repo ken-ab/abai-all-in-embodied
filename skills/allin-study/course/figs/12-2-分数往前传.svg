@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 238" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<defs><marker id="a059669" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="a6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker></defs>
+<rect width="880" height="238" fill="#fff"/>
+<g class="bx">
+<rect x="10" y="60" width="160" height="76" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="90" y="92.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">第 1 包</text>
+<text x="90" y="113.9" font-size="13" fill="#6B7280" text-anchor="middle">10 步动作</text>
+</g>
+<text x="90" y="38" font-size="17" fill="#059669" text-anchor="middle" font-weight="700">0.740</text>
+<path d="M170 98 L204 98" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M260 46 L130 46" fill="none" stroke="#059669" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<text x="195" y="38" font-size="13" fill="#6B7280" text-anchor="middle">×0.904</text>
+<g class="bx">
+<rect x="206" y="60" width="160" height="76" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="286" y="92.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">第 2 包</text>
+<text x="286" y="113.9" font-size="13" fill="#6B7280" text-anchor="middle">10 步动作</text>
+</g>
+<text x="286" y="38" font-size="17" fill="#059669" text-anchor="middle" font-weight="700">0.818</text>
+<path d="M366 98 L400 98" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M456 46 L326 46" fill="none" stroke="#059669" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<text x="391" y="38" font-size="13" fill="#6B7280" text-anchor="middle">×0.904</text>
+<g class="bx">
+<rect x="402" y="60" width="160" height="76" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="482" y="92.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">第 3 包</text>
+<text x="482" y="113.9" font-size="13" fill="#6B7280" text-anchor="middle">10 步动作</text>
+</g>
+<text x="482" y="38" font-size="17" fill="#059669" text-anchor="middle" font-weight="700">0.904</text>
+<path d="M562 98 L596 98" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M652 46 L522 46" fill="none" stroke="#059669" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a059669)"/>
+<text x="587" y="38" font-size="13" fill="#6B7280" text-anchor="middle">×0.904</text>
+<g class="bx">
+<rect x="598" y="60" width="160" height="76" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="678" y="92.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">第 4 包</text>
+<text x="678" y="113.9" font-size="13" fill="#6B7280" text-anchor="middle">10 步动作</text>
+</g>
+<text x="678" y="38" font-size="17" fill="#059669" text-anchor="middle" font-weight="700">1.000</text>
+<path d="M758 98 L784 98" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<g class="bx">
+<rect x="786" y="66" width="86" height="64" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="829" y="92.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">成功</text>
+<text x="829" y="113.9" font-size="13" fill="#6B7280" text-anchor="middle">奖励 1</text>
+</g>
+<text x="10" y="176" font-size="14" fill="#111827" text-anchor="start">前三包的奖励都是 0，分数全靠从后面传过来。</text>
+<text x="10" y="204" font-size="13" fill="#6B7280" text-anchor="start">折扣每步 0.99，一包 10 步，所以一包打 0.99¹⁰ ≈ 0.904 折。0.99 是举例，论文没给；包里面的折扣省掉了。</text>
+</svg>

@@ -1,0 +1,21 @@
+# 本机的东西：硬件配置、状态、驱动、Python 环境
+rig/local.yaml
+state/
+runtime/
+.venv-lerobot/
+
+# 录像、数据集、权重
+recordings/
+corrections/
+training/
+*.mp4
+*.parquet
+*.safetensors
+
+# 密钥
+.env
+*.pem
+id_*
+
+__pycache__/
+*.pyc

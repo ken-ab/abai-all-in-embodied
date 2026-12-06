@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 352" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<rect width="880" height="352" fill="#fff"/>
+<path d="M40 72 L40 262 L290 262" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="165" y="303" font-size="13" fill="#6B7280" text-anchor="middle">时间</text>
+<text x="165" y="38" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">停下来等</text>
+<rect x="144.2" y="72" width="25" height="190" fill="#F3F4F6"/>
+<text x="156.7" y="254" font-size="13" fill="#6B7280" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">在算</text>
+<path d="M40 237.2 L44.2 237.2 L48.3 237.1 L52.5 236.9 L56.7 236.5 L60.8 235.8 L65 234.8 L69.2 233.6 L73.3 232 L77.5 230 L81.7 227.7 L85.8 225 L90 222 L94.2 218.6 L98.3 214.9 L102.5 210.9 L106.7 206.6 L110.8 202 L115 197.2 L119.2 192.2 L123.3 187.1 L127.5 181.9 L131.7 176.5 L135.8 171.1 L140 165.7 L144.2 160.4" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M144.2 160.4 L169.2 160.4" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M169.2 160.4 L173.3 155.2 L177.5 150 L181.7 145 L185.8 140.2 L190 135.7 L194.2 131.4 L198.3 127.4 L202.5 123.7 L206.7 120.3 L210.8 117.3 L215 114.6 L219.2 112.3 L223.3 110.3 L227.5 108.7 L231.7 107.4 L235.8 106.5 L240 105.8 L244.2 105.4 L248.3 105.1 L252.5 105.1 L256.7 105 L260.8 105 L265 105 L269.2 105 L273.3 105 L277.5 105 L281.7 105 L285.8 105 L290 105" fill="none" stroke="#0E7490" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="164.7" y="186.4" font-size="14" fill="#DC2626" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">停住了</text>
+<path d="M330 72 L330 262 L580 262" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="455" y="303" font-size="13" fill="#6B7280" text-anchor="middle">时间</text>
+<text x="455" y="38" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">边走边算，算完直接切</text>
+<rect x="409.2" y="72" width="25" height="190" fill="#F3F4F6"/>
+<text x="421.7" y="254" font-size="13" fill="#6B7280" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">在算</text>
+<path d="M330 237.2 L334.2 237.2 L338.3 237.1 L342.5 236.9 L346.7 236.5 L350.8 235.8 L355 234.8 L359.2 233.6 L363.3 232 L367.5 230 L371.7 227.7 L375.8 225 L380 222 L384.2 218.6 L388.3 214.9 L392.5 210.9 L396.7 206.6 L400.8 202 L405 197.2 L409.2 192.2 L413.3 187.1 L417.5 181.9 L421.7 176.5 L425.8 171.1 L430 165.7 L434.2 160.4" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M434.2 160.4 L438.3 155.2 L442.5 150 L446.7 145 L450.8 140.2 L455 135.7 L459.2 131.4 L463.3 127.4 L467.5 123.7 L471.7 120.3 L475.8 117.3 L480 114.6 L484.2 112.3 L488.3 110.3 L492.5 108.7 L496.7 107.4 L500.8 106.5 L505 105.8 L509.2 105.4 L513.3 105.1 L517.5 105.1" fill="none" stroke="#A7F3D0" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M434.2 160.4 L434.2 203.4" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M434.2 203.4 L438.3 198.1 L442.5 193 L446.7 188 L450.8 183.2 L455 178.6 L459.2 174.3 L463.3 170.3 L467.5 166.6 L471.7 163.2 L475.8 160.2 L480 157.3 L484.2 154.6 L488.3 151.9 L492.5 149.1 L496.7 146.2 L500.8 143.2 L505 140.2 L509.2 137 L513.3 133.7 L517.5 130.3 L521.7 126.8 L525.8 123.2 L530 119.7 L534.2 116.2 L538.3 112.9 L542.5 109.8 L546.7 107 L550.8 104.6 L555 102.6 L559.2 101 L563.3 99.8 L567.5 99.1 L571.7 98.6 L575.8 98.5 L580 98.4" fill="none" stroke="#0E7490" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="446.2" y="225.4" font-size="14" fill="#DC2626" text-anchor="start" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">猛地跳一下</text>
+<path d="M620 72 L620 262 L870 262" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="745" y="303" font-size="13" fill="#6B7280" text-anchor="middle">时间</text>
+<text x="745" y="38" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">边走边算，前面对齐（RTC）</text>
+<rect x="699.2" y="72" width="25" height="190" fill="#F3F4F6"/>
+<text x="711.7" y="254" font-size="13" fill="#6B7280" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">在算</text>
+<path d="M620 237.2 L624.2 237.2 L628.3 237.1 L632.5 236.9 L636.7 236.5 L640.8 235.8 L645 234.8 L649.2 233.6 L653.3 232 L657.5 230 L661.7 227.7 L665.8 225 L670 222 L674.2 218.6 L678.3 214.9 L682.5 210.9 L686.7 206.6 L690.8 202 L695 197.2 L699.2 192.2 L703.3 187.1 L707.5 181.9 L711.7 176.5 L715.8 171.1 L720 165.7 L724.2 160.4" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M724.2 160.4 L728.3 155.2 L732.5 150 L736.7 145 L740.8 140.2 L745 135.7 L749.2 131.4 L753.3 127.4 L757.5 123.7 L761.7 120.3 L765.8 117.3 L770 114.6 L774.2 112.3 L778.3 110.3 L782.5 108.7 L786.7 107.4 L790.8 106.5 L795 105.8 L799.2 105.4 L803.3 105.1 L807.5 105.1" fill="none" stroke="#A7F3D0" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M724.2 160.4 L728.3 155.2 L732.5 150.1 L736.7 145.2 L740.8 140.6 L745 136.4 L749.2 132.5 L753.3 129.1 L757.5 126.1 L761.7 123.6 L765.8 121.6 L770 120 L774.2 118.9 L778.3 118.1 L782.5 117.6 L786.7 117.3 L790.8 117 L795 116.8 L799.2 116.5 L803.3 116.1 L807.5 115.4 L811.7 114.5 L815.8 113.2 L820 111.7 L824.2 110 L828.3 108.1 L832.5 106.3 L836.7 104.5 L840.8 102.9 L845 101.5 L849.2 100.3 L853.3 99.5 L857.5 98.9 L861.7 98.6 L865.8 98.5 L870 98.4" fill="none" stroke="#0E7490" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="784.7" y="151.3" font-size="14" fill="#0E7490" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">接上再慢慢拐</text>
+<rect x="40" y="326" width="22" height="4" fill="#059669"/>
+<text x="70" y="333" font-size="13" fill="#6B7280" text-anchor="start">旧的一块</text>
+<rect x="160" y="326" width="22" height="4" fill="#0E7490"/>
+<text x="190" y="333" font-size="13" fill="#6B7280" text-anchor="start">新的一块</text>
+<rect x="280" y="326" width="22" height="4" fill="#A7F3D0"/>
+<text x="310" y="333" font-size="13" fill="#6B7280" text-anchor="start">旧的一块里没执行的部分</text>
+<text x="500" y="333" font-size="13" fill="#6B7280" text-anchor="start">示意图，纵轴是某个关节的位置。</text>
+</svg>

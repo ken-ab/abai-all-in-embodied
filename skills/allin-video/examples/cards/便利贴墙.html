@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>便利贴墙｜压着的事、待办</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.note { position: absolute; width: 400px; height: 340px; border: 6px solid #1d1d1f; border-radius: 10px; box-shadow: 10px 12px 0 rgba(0,0,0,.28); padding: 84px 30px 0; font-size: 50px; font-weight: 900; line-height: 1.35; }
+  .note::before { content: ""; position: absolute; left: 130px; top: -20px; width: 130px; height: 42px; background: rgba(200,203,210,.9); }
+  .note b { color: #e5484d; font-weight: 900; } .note i { position: absolute; left: 28px; top: 18px; font-style: normal; font-size: 52px; }
+</style>
+<!-- 一张一件事，说到一件贴一张，每张歪一点。2 到 4 张。（来自 12-01） -->
+<div id="notes"></div>
+<script src="card.js"></script>
+<script>
+const NOTES = [{ icon: '🎬', text: '视频<br>要更新', at: 0.2 }, { icon: '📚', text: '期末有四门<br><b>一点没看</b>', at: 1.0 },
+                 { icon: '🦾', text: '实验<br><b>卡住了</b>', at: 1.8 }, { icon: '💻', text: '要看代码<br>看论文', at: 2.6 }];
+  window.CARD = { duration: 4.5, still: 4 };
+  const COLORS = ['#ffec99', '#ffc9de', '#c3f0d3', '#c9e0ff'], TILT = [-3, 2.5, 2, -2];
+  $('#notes').innerHTML = NOTES.map((n, i) => `<div class="note" style="left:${118 + (i % 2) * 436}px;top:${250 + Math.floor(i / 2) * 396}px;background:${COLORS[i % 4]}"><i>${n.icon}</i>${n.text}</div>`).join('');
+  window.setT = t => $$('.note').forEach((e, i) => {
+    const p = progress(t, NOTES[i].at, 0.28);
+    e.style.opacity = Math.min(p, clamp((CARD.duration - t) / 0.16)); e.style.transform = `rotate(${TILT[i % 4] * p}deg) scale(${1.1 - 0.1 * p})`;
+  });
+  setT(CARD.still);
+</script>
+</html>

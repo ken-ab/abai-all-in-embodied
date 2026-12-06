@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>大字贴纸｜钩子、情绪句、结论句</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  .sticker { position: absolute; left: 50%; top: 1446px; white-space: nowrap; font-size: 116px; font-weight: 900; color: #fff;
+             -webkit-text-stroke: 20px #1d1d1f; paint-order: stroke fill; letter-spacing: 2px; }
+  .sticker b { color: #ffd43b; font-weight: 900; }
+</style>
+<!-- 放在胸口的位置，不挡脸和头发；字必须是口播原话里的词，最宽约 720。
+     这个高度配 frame 版面（字幕在它上面）；真人全屏时字幕更低，改成 top: 1290px 左右，正好在下巴和字幕中间。 -->
+<div class="sticker" id="s"><b>白干了</b>两天</div>
+<script src="card.js"></script>
+<script>
+  window.CARD = { duration: 2, still: 1 };
+  window.setT = t => {
+    const wobble = t > 0.24 ? Math.sin((t - 0.24) * 5) * 1.2 : 0;
+    document.getElementById('s').style.transform = `translateX(-50%) rotate(${-4 + wobble}deg) scale(${pop(t, 0)})`;
+  };
+  setT(CARD.still);
+</script>
+</html>

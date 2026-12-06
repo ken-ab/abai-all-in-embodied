@@ -1,0 +1,10 @@
+/* 统一的只有风格：白纸底、黑描边、黄标题条、圆角、投影。每张卡的形状按内容另外设计。 */
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; color: #1d1d1f; }
+.card { position: absolute; left: 108px; width: 864px; background: #fffdf6; border: 7px solid #1d1d1f; border-radius: 36px;
+        box-shadow: 10px 12px 0 rgba(0, 0, 0, .28); padding: 34px 36px 40px; transform-origin: 50% 50%; }
+.title { display: inline-block; background: #ffd43b; border-radius: 14px; padding: 8px 18px; font-size: 48px; font-weight: 800; }
+.body { font-size: 38px; font-weight: 600; line-height: 1.4; }
+.big { font-size: 96px; font-weight: 900; line-height: 1; }
+.red { color: #e5484d; } .green { color: #1f9d5b; } .gray { color: #8a8a93; }

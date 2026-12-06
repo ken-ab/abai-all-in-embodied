@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>双曲线对比｜同一个量，两种做法差在哪</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 225px; } .row { margin-top: 26px; font-size: 44px; font-weight: 800; } .row span { float: right; transform-origin: 100% 50%; }
+  svg { width: 100%; height: 232px; background: #f3f4f6; border: 5px solid #1d1d1f; border-radius: 18px; margin-top: 10px; display: block; }
+</style>
+<!-- 上下两条，同一把尺子，先画好的再画差的。数据直接从日志里取，写清是哪个量；各挑一段的话别说成平均情况。（来自 12-03 试剪，数据是真遥测） -->
+<div class="card"><div class="title" id="title"></div><div id="rows"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '同一个关节的速度';
+  const ROWS = [{ name: '主从遥操', word: '平滑', color: '#1f9d5b', at: 0.2, draw: 1.2, data: [12, 13, 19, 26, 32, 30, 19, 12, 15, 16, 18, 14, 15, 18, 21, 20, 19, 15, 18, 21, 21, 21, 17, 15, 18, 19, 24, 29, 29, 31, 31, 26, 23, 23, 21, 21, 16, 11, 8, 4, -1, 2, 2, 2, 5, 5, 7, 6, 3, 4, 2, -0, 1, 1, -0, 0, 0, 0, 0, 0, -0, 0, -0, -0, 0, 0, -0, 0, 0, -1, -1, 0, 0, 0, -0, 1, 1, -1, 0, 0, 1, 0, 1, 1, 1, 2, 4, 1, 2, 2, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0] },
+                { name: '拖动示教', word: '磕磕顿顿', color: '#e5484d', at: 1.3, draw: 2.0, data: [10, 11, 16, 9, -1, -2, -2, -3, -1, -1, -9, -10, -14, -4, 0, 0, 0, 1, 0, 1, 0, -1, 0, -0, -1, 2, 0, 0, -0, -1, 0, -0, -1, 0, 0, -0, 2, 0, 2, 2, 6, 2, 6, 12, 14, 3, -1, -1, -1, -1, 0, -1, -2, -2, -1, -1, -1, 0, 1, -0, 0, 1, 4, 3, 4, 10, 15, 11, 9, 8, 9, 4, 1, -1, 2, 9, 13, 10, 1, -2, 1, 1, 0, 2, 2, 1, 5, 11, 13, 5, 0, 2, 0, 2, 8, 13, 7, -1, -4, 0] }];
+  window.CARD = { duration: 5, still: 4.5 };
+  const FULL = Math.max(...ROWS.flatMap(r => r.data.map(Math.abs)));
+  $('#title').textContent = TITLE;
+  $('#rows').innerHTML = ROWS.map(r => `<div class="row" style="color:${r.color}">${r.name}<span>${r.word}</span><svg viewBox="-12 0 794 210"><path pathLength="1" fill="none" stroke="${r.color}" stroke-width="7"
+    stroke-linejoin="round" d="M${r.data.map((v, i) => (i / (r.data.length - 1) * 770).toFixed(1) + ' ' + (105 - v / FULL * 92).toFixed(1)).join(' L')}"/></svg></div>`).join('');
+  window.setT = t => {
+    enter($('.card'), t);
+    $$('.row').forEach((e, i) => {
+      const r = ROWS[i], p = clamp((t - r.at - 0.2) / r.draw), line = e.querySelector('path');
+      reveal(e, t, r.at); line.style.opacity = p ? 1 : 0; line.style.strokeDasharray = `${p} 1`;
+      e.querySelector('span').style.display = 'inline-block'; e.querySelector('span').style.transform = `scale(${pop(t, r.at + r.draw)})`;
+    });
+  };
+  setT(CARD.still);
+</script>
+</html>

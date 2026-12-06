@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker></defs>
+  <rect width="880" height="310" fill="#fff"/>
+  <g stroke="#6B7280" stroke-width="1.6" fill="none">
+    <path d="M134 140 H166" marker-end="url(#a)"/>
+    <path d="M310 112 H340 V62 H368" marker-end="url(#a)"/>
+    <path d="M310 170 H368" marker-end="url(#a)"/>
+    <path d="M544 62 H650 V108" marker-end="url(#a)"/>
+    <path d="M544 170 H576" marker-end="url(#a)"/>
+    <path d="M70 174 V258 H556 V184 H576" marker-end="url(#a)"/>
+    <path d="M720 140 H752" marker-end="url(#a)"/>
+    <path d="M650 238 V192" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  </g>
+  <g class="bx"><rect x="8" y="106" width="126" height="68" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+    <text x="71" y="135" text-anchor="middle" font-weight="700">当前观测</text>
+    <text x="71" y="158" text-anchor="middle" font-size="13" fill="#4B5563">3 路相机 + 指令</text></g>
+  <g class="bx"><rect x="168" y="90" width="142" height="100" rx="8" fill="#EEF2FF" stroke="#A5B4FC"/>
+    <text x="239" y="134" text-anchor="middle" font-weight="700">VLA（π0.6）</text>
+    <text x="239" y="158" text-anchor="middle" font-size="13" fill="#4338CA">冻结</text></g>
+  <g class="bx"><rect x="370" y="32" width="174" height="60" rx="8" fill="#EEF2FF" stroke="#A5B4FC"/>
+    <text x="457" y="58" text-anchor="middle" font-weight="700">RL Token 编码器</text>
+    <text x="457" y="80" text-anchor="middle" font-size="13" fill="#4338CA">冻结</text></g>
+  <text x="560" y="52" font-size="13" fill="#374151">RL Token</text>
+  <g class="bx"><rect x="370" y="140" width="174" height="60" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+    <text x="457" y="166" text-anchor="middle" font-weight="700">参考动作 50 步</text>
+    <text x="457" y="188" text-anchor="middle" font-size="13" fill="#4B5563">前 10 步给 Actor</text></g>
+  <text x="180" y="249" font-size="13" fill="#4B5563">机器人本体状态（关节或末端位姿）</text>
+  <g class="bx"><rect x="578" y="110" width="142" height="80" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+    <text x="649" y="144" text-anchor="middle" font-weight="700">Actor</text>
+    <text x="649" y="168" text-anchor="middle" font-size="13" fill="#C2410C">小网络，训练</text></g>
+  <g class="bx"><rect x="754" y="108" width="118" height="64" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+    <text x="813" y="135" text-anchor="middle" font-weight="700">10 步动作</text>
+    <text x="813" y="157" text-anchor="middle" font-size="13" fill="#4B5563">真机执行</text></g>
+  <g class="bx"><rect x="578" y="240" width="142" height="60" rx="8" fill="#fff" stroke="#FDBA74" stroke-dasharray="5 4"/>
+    <text x="649" y="265" text-anchor="middle" font-weight="700">Critic ×2</text>
+    <text x="649" y="287" text-anchor="middle" font-size="13" fill="#C2410C">只在训练时用</text></g>
+  <text x="662" y="220" font-size="13" fill="#6B7280">打分，传梯度</text>
+</svg>

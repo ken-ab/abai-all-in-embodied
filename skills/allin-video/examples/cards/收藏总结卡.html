@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>收藏总结卡｜收尾的方法、教训、清单</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 250px; } .item { display: flex; align-items: center; gap: 22px; margin-top: 30px; font-size: 46px; font-weight: 800; line-height: 1.3; }
+  .item u { flex: none; width: 78px; height: 78px; border-radius: 50%; border: 6px solid #1d1d1f; background: #ffd43b; text-decoration: none; font-size: 46px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .item b { color: #e5484d; }
+</style>
+<!-- 2 到 3 条，每条一行，能截图带走。每个字都要是口播里说过的。（来自 Day46） -->
+<div class="card"><div class="title" id="title"></div><div id="items"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '📌 建议收藏', ITEMS = [['先看腕部相机<b>看不看得见孔</b>', 0.5], ['示教数据是<b>后面一切的基础</b>', 1.6]];
+  window.CARD = { duration: 4, still: 3.5 };
+  $('#title').textContent = TITLE;
+  $('#items').innerHTML = ITEMS.map(([text], i) => `<div class="item"><u>${i + 1}</u><span>${text}</span></div>`).join('');
+  window.setT = t => { enter($('.card'), t); $$('.item').forEach((e, i) => reveal(e, t, ITEMS[i][1])); };
+  setT(CARD.still);
+</script>
+</html>

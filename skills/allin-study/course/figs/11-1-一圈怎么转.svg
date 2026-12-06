@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 324" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<defs><marker id="a6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker><marker id="aEA580C" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/></marker></defs>
+<rect width="880" height="324" fill="#fff"/>
+<g class="bx">
+<rect x="10" y="24" width="200" height="92" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="110" y="54.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">1 让模型上机做</text>
+<text x="110" y="75.4" font-size="13" fill="#6B7280" text-anchor="middle">每条标成功或失败</text>
+<text x="110" y="96.4" font-size="13" fill="#6B7280" text-anchor="middle">人可以中途接管</text>
+</g>
+<g class="bx">
+<rect x="330" y="24" width="220" height="92" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="440" y="54.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">2 训一个价值模型</text>
+<text x="440" y="75.4" font-size="13" fill="#6B7280" text-anchor="middle">用到现在为止的所有数据</text>
+<text x="440" y="96.4" font-size="13" fill="#6B7280" text-anchor="middle">看画面，估还要多久成功</text>
+</g>
+<g class="bx">
+<rect x="670" y="24" width="200" height="92" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="770" y="54.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">3 给每一步打标签</text>
+<text x="770" y="75.4" font-size="13" fill="#6B7280" text-anchor="middle">优势高的：好</text>
+<text x="770" y="96.4" font-size="13" fill="#6B7280" text-anchor="middle">其他：不算好</text>
+</g>
+<g class="bx">
+<rect x="670" y="206" width="200" height="92" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+<text x="770" y="236.4" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">4 带着标签训动作模型</text>
+<text x="770" y="257.4" font-size="13" fill="#6B7280" text-anchor="middle">好的坏的都学</text>
+<text x="770" y="278.4" font-size="13" fill="#6B7280" text-anchor="middle">标签写在指令后面</text>
+</g>
+<g class="bx">
+<rect x="330" y="206" width="220" height="92" rx="8" fill="#F9FAFB" stroke="#9CA3AF"/>
+<text x="440" y="246.9" font-size="15" fill="#111827" text-anchor="middle" font-weight="700">5 上机时永远写「好」</text>
+<text x="440" y="267.9" font-size="13" fill="#6B7280" text-anchor="middle">Advantage: positive</text>
+</g>
+<path d="M210 70 L328 70" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M550 70 L668 70" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M770 116 L770 204" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M670 252 L552 252" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<path d="M330 252 L110 252 L110 118" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a6B7280)"/>
+<text x="122" y="190" font-size="13" fill="#6B7280" text-anchor="start">数据越攒越多，</text>
+<text x="122" y="210" font-size="13" fill="#6B7280" text-anchor="start">再转一圈</text>
+<g class="bx">
+<rect x="10" y="270" width="230" height="44" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+<text x="125" y="297" font-size="14" fill="#111827" text-anchor="middle" font-weight="700">最开始：用示教训出第一版</text>
+</g>
+<path d="M50 270 L50 118" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aEA580C)"/>
+</svg>

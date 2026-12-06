@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>计数格卡｜试了几次、成了几次</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.card { top: 250px; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 28px; }
+  .grid div { height: 128px; border: 6px solid #1d1d1f; border-radius: 22px; font-size: 92px; font-weight: 900; color: #fff;
+              display: flex; align-items: center; justify-content: center; background: #eceef1; }
+  .sum { margin-top: 26px; text-align: center; font-size: 46px; font-weight: 800; } .sum b { font-size: 110px; margin-right: 18px; }
+</style>
+<!-- 一格一次，依次点亮，最后出总数。作废的不算进去。示例数字。（来自 Day46） -->
+<div class="card"><div class="title" id="title"></div><div class="grid" id="grid"></div><div class="sum" id="sum"></div></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '真机试 10 次', RESULTS = '✗✗✓✗✗✓✗✗✓✗', WORD = '次插进去了';   // 一个字一次，按先后写
+  const FIRST = 0.5, EACH = 0.16, SUM_AT = 2.4;                                // 第几秒开始亮、隔多久亮一个、第几秒出总数
+  window.CARD = { duration: 4, still: 3.6 };
+  $('#title').textContent = TITLE;
+  $('#grid').innerHTML = [...RESULTS].map(r => `<div>${r}</div>`).join('');
+  const good = [...RESULTS].filter(r => r === '✓').length;
+  $('#sum').innerHTML = `<b class="red">${good} / ${[...RESULTS].length}</b>${WORD}`;
+  window.setT = t => {
+    enter($('.card'), t);
+    $$('#grid div').forEach((e, i) => {
+      const on = t >= FIRST + i * EACH;
+      e.style.background = on ? (RESULTS[i] === '✓' ? '#2fbf71' : '#e5484d') : '#eceef1';
+      e.style.color = on ? '#fff' : 'transparent';
+      e.style.transform = `scale(${on ? Math.max(0.85, pop(t, FIRST + i * EACH)) : 1})`;
+    });
+    reveal($('#sum'), t, SUM_AT);
+  };
+  setT(CARD.still);
+</script>
+</html>

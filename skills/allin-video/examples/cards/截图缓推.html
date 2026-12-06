@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>截图缓推｜引用论文、网页、别人的作品</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  .back { position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(40px) brightness(.55); }
+  .shot { position: absolute; left: 50%; top: 935px; width: 1000px; transform-origin: 50% 50%; }
+  .shot img { display: block; width: 100%; border-radius: 18px; box-shadow: 0 18px 60px rgba(0, 0, 0, .45); }
+  .mark { position: absolute; background: rgba(255, 212, 59, .45); border-radius: 8px; transform-origin: 0 50%; }
+  .from { position: absolute; left: 50%; top: 262px; transform: translateX(-50%); background: #ffd43b; border: 6px solid #1d1d1f; border-radius: 16px;
+          padding: 10px 22px; font-size: 42px; font-weight: 800; white-space: nowrap; }
+</style>
+<!-- 引用论文、网页、别人的作品：截官方页面，慢慢推近，读到哪句亮哪句，上面写一行出处。整屏的，盖在真人上面。
+     换图：改 IMAGE；高亮框 MARK 是它在截图里的位置，按截图宽高的比例写：左、上、宽、高。邮箱、头像先在截图里裁掉。 -->
+<div class="back" id="back"></div>
+<div class="shot" id="shot"><img id="image" alt=""><div class="mark" id="mark"></div></div>
+<div class="from" data-safe>论文首页 · 作者、年份</div>
+<script src="card.js"></script>
+<script>
+  const IMAGE = '示例截图.svg', MARK = [0.045, 0.722, 0.46, 0.048], MARK_AT = 1.2, PUSH = 0.06;
+  window.CARD = { duration: 4, still: 3.5 };
+  const $ = id => document.getElementById(id);
+  $('image').src = IMAGE;
+  $('back').style.backgroundImage = `url("${IMAGE}")`;
+  ['left', 'top', 'width', 'height'].forEach((key, i) => $('mark').style[key] = MARK[i] * 100 + '%');
+  window.setT = t => {
+    $('shot').style.transform = `translate(-50%, -50%) scale(${1 + PUSH * clamp(t / CARD.duration)})`;
+    $('mark').style.transform = `scaleX(${progress(t, MARK_AT, 0.5)})`;
+  };
+  setT(CARD.still);
+</script>
+</html>

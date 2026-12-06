@@ -1,0 +1,8 @@
+{
+  "name": "all-in-embodied",
+  "version": "2.0.0",
+  "description": "All In 具身：剪口播视频、做真机实验、学具身智能的三个中文 skill",
+  "author": {"name": "阿白不是黑"},
+  "license": "MIT",
+  "keywords": ["embodied-ai", "robotics", "video-editing", "paper-notes", "chinese"]
+}

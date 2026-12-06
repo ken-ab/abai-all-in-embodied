@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<rect width="880" height="300" fill="#fff"/>
+<path d="M60 220 L850 220" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="225" font-size="13" fill="#6B7280" text-anchor="end">0</text>
+<path d="M60 142.7 L850 142.7" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="147.7" font-size="13" fill="#6B7280" text-anchor="end">0.5</text>
+<path d="M60 65.5 L850 65.5" fill="none" stroke="#E5E7EB" stroke-width="1" stroke-linejoin="round"/>
+<text x="52" y="70.5" font-size="13" fill="#6B7280" text-anchor="end">1</text>
+<path d="M60 50 L60 220 L850 220" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="69.4" y="240" font-size="13" fill="#6B7280" text-anchor="middle">0</text>
+<text x="163.9" y="240" font-size="13" fill="#6B7280" text-anchor="middle">6</text>
+<text x="462.9" y="240" font-size="13" fill="#6B7280" text-anchor="middle">25</text>
+<text x="840.6" y="240" font-size="13" fill="#6B7280" text-anchor="middle">49</text>
+<text x="455" y="261" font-size="13" fill="#6B7280" text-anchor="middle">新的一块里的第几步（从 0 数）</text>
+<rect x="63.4" y="65.5" width="12" height="154.5" fill="#0E7490"/>
+<rect x="79.2" y="65.5" width="12" height="154.5" fill="#0E7490"/>
+<rect x="94.9" y="65.5" width="12" height="154.5" fill="#0E7490"/>
+<rect x="110.7" y="65.5" width="12" height="154.5" fill="#0E7490"/>
+<rect x="126.4" y="65.5" width="12" height="154.5" fill="#0E7490"/>
+<rect x="142.1" y="65.5" width="12" height="154.5" fill="#0E7490"/>
+<rect x="157.9" y="84.5" width="12" height="135.5" fill="#67B7C9"/>
+<rect x="173.6" y="101.8" width="12" height="118.2" fill="#67B7C9"/>
+<rect x="189.3" y="117.6" width="12" height="102.4" fill="#67B7C9"/>
+<rect x="205.1" y="131.8" width="12" height="88.2" fill="#67B7C9"/>
+<rect x="220.8" y="144.7" width="12" height="75.3" fill="#67B7C9"/>
+<rect x="236.5" y="156.2" width="12" height="63.8" fill="#67B7C9"/>
+<rect x="252.3" y="166.5" width="12" height="53.5" fill="#67B7C9"/>
+<rect x="268" y="175.6" width="12" height="44.4" fill="#67B7C9"/>
+<rect x="283.8" y="183.7" width="12" height="36.3" fill="#67B7C9"/>
+<rect x="299.5" y="190.8" width="12" height="29.2" fill="#67B7C9"/>
+<rect x="315.2" y="197" width="12" height="23" fill="#67B7C9"/>
+<rect x="331" y="202.3" width="12" height="17.7" fill="#67B7C9"/>
+<rect x="346.7" y="206.8" width="12" height="13.2" fill="#67B7C9"/>
+<rect x="362.4" y="210.6" width="12" height="9.4" fill="#67B7C9"/>
+<rect x="378.2" y="213.6" width="12" height="6.4" fill="#67B7C9"/>
+<rect x="393.9" y="216" width="12" height="4" fill="#67B7C9"/>
+<rect x="409.7" y="217.8" width="12" height="2.2" fill="#67B7C9"/>
+<rect x="425.4" y="219.1" width="12" height="1.2" fill="#67B7C9"/>
+<rect x="441.1" y="219.8" width="12" height="1.2" fill="#67B7C9"/>
+<rect x="456.9" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="472.6" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="488.3" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="504.1" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="519.8" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="535.6" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="551.3" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="567" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="582.8" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="598.5" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="614.2" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="630" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="645.7" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="661.5" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="677.2" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="692.9" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="708.7" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="724.4" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="740.1" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="755.9" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="771.6" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="787.3" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="803.1" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="818.8" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<rect x="834.6" y="220" width="12" height="1.2" fill="#E5E7EB"/>
+<text x="108.8" y="40" font-size="14" fill="#0E7490" text-anchor="middle" font-weight="700">0–5 冻住</text>
+<text x="313.4" y="100" font-size="14" fill="#0E7490" text-anchor="middle" font-weight="700">6–24 越往后越松</text>
+<text x="651.7" y="190" font-size="14" fill="#6B7280" text-anchor="middle" font-weight="700">25–49 旧的一块里没有，全新生成</text>
+<text x="60" y="290" font-size="13" fill="#6B7280" text-anchor="start">竖着是听旧的多少，按 RTC 论文的公式算：一块 50 步，算的时候走掉 6 步，每块执行 25 步。</text>
+</svg>

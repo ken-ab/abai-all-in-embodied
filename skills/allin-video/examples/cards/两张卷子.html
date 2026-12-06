@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>两张卷子｜打比方、一好一坏两种情况</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.head { position: absolute; left: 0; right: 0; top: 212px; text-align: center; font-size: 54px; font-weight: 900; color: #fff; -webkit-text-stroke: 14px #1d1d1f; paint-order: stroke fill; }
+  .paper { position: absolute; top: 322px; width: 388px; height: 640px; background: #fffdf6; border: 7px solid #1d1d1f; border-radius: 14px; box-shadow: 10px 12px 0 rgba(0,0,0,.28); padding: 30px 26px; }
+  h3 { font-size: 46px; text-align: center; border-bottom: 6px solid #1d1d1f; padding-bottom: 18px; white-space: nowrap; }
+  p { position: relative; height: 118px; } p u { position: absolute; left: 0; top: 62px; height: 16px; border-radius: 8px; background: #d1d5db; } p em { position: absolute; right: 6px; top: 14px; font-style: normal; font-size: 88px; font-weight: 900; line-height: 1; }
+</style>
+<!-- 两张小卡并排，先放出来，再一条条打勾打叉。（来自 Day47） -->
+<div class="head" id="title"></div><div id="papers"></div>
+<script src="card.js"></script>
+<script>
+const TITLE = '把模型当成一个学生';
+  const PAPERS = [{ name: '做过的题', marks: '✓✓✓✓', show: 0.4, mark: 1.2 }, { name: '没做过的题', marks: '✗✓✗✗', show: 0.6, mark: 2.6 }];
+  window.CARD = { duration: 5, still: 4.6 };
+  $('#title').textContent = TITLE;
+  $('#papers').innerHTML = PAPERS.map((p, k) => `<div class="paper" style="left:${k ? 574 : 118}px"><h3>${p.name}</h3>${[...p.marks].map((m, i) =>
+    `<p><u style="width:${[78, 62, 84, 70][i % 4]}%"></u><em class="${m === '✓' ? 'green' : 'red'}">${m}</em></p>`).join('')}</div>`).join('');
+  window.setT = t => {
+    const out = clamp((CARD.duration - t) / 0.16);
+    $('#title').style.transform = `scale(${pop(t, 0)})`; $('#title').style.opacity = out;
+    $$('.paper').forEach((e, k) => {
+      const p = progress(t, PAPERS[k].show, 0.4);
+      e.style.opacity = Math.min(p, out); e.style.transform = `translateY(${(1 - p) * 60}px) rotate(${(k ? 3 : -3) * p}deg)`;
+      e.querySelectorAll('em').forEach((m, i) => { m.style.transform = `scale(${pop(t, PAPERS[k].mark + i * 0.18)})`; });
+    });
+  };
+  setT(CARD.still);
+</script>
+</html>

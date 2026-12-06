@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>标签条｜交代时间、地点、来源、身份</title>
+<link rel="stylesheet" href="card.css">
+<style>
+.wrap { position: absolute; left: 108px; width: 760px; display: flex; flex-wrap: wrap; gap: 18px; }
+  .tag { border: 6px solid #1d1d1f; border-radius: 999px; padding: 12px 30px; font-size: 50px; font-weight: 800; box-shadow: 6px 8px 0 rgba(0,0,0,.3); white-space: nowrap; }
+</style>
+<!-- 一条或几条圆角条，说到一个弹一个。默认放在插画面的左下角；真人全屏时把 TOP 改成 1290，放胸口。（来自 Day46、12-01） -->
+<div class="wrap" id="wrap"></div>
+<script src="card.js"></script>
+<script>
+const TOP = 1120, TAGS = [{ text: '📍 昨晚', color: '#1d1d1f', ink: '#ffd43b', at: 0 }, { text: '重新录示教', color: '#1f9d5b', ink: '#fff', at: 0.5 }];
+  // 颜色轮换着用：黑 #1d1d1f、黄 #ffd43b、绿 #1f9d5b、红 #e5484d、蓝 #2563eb、白 #fff
+  window.CARD = { duration: 2.5, still: 2 };
+  $('#wrap').style.top = TOP + 'px';
+  $('#wrap').innerHTML = TAGS.map(g => `<div class="tag" style="background:${g.color};color:${g.ink}">${g.text}</div>`).join('');
+  window.setT = t => $$('.tag').forEach((e, i) => { e.style.transform = `scale(${pop(t, TAGS[i].at)})`; e.style.opacity = clamp((CARD.duration - t) / 0.16); });
+  setT(CARD.still);
+</script>
+</html>

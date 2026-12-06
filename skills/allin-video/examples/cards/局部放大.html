@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>局部放大｜要看清一个细节</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  .back { position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(40px) brightness(.55); }
+  .view { position: absolute; left: 40px; top: 560px; width: 1000px; height: 750px; overflow: hidden; border-radius: 24px; border: 7px solid #1d1d1f; background: #111; }
+  .view img { position: absolute; left: 0; top: 50%; width: 100%; }
+  .ring { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px; border: 12px solid #e5484d; border-radius: 50%; }
+  .say { position: absolute; left: 50%; top: 262px; transform: translateX(-50%); background: #ffd43b; border: 6px solid #1d1d1f; border-radius: 16px;
+         padding: 10px 22px; font-size: 46px; font-weight: 800; white-space: nowrap; }
+</style>
+<!-- 要观众看清一个细节：先给全景一秒，再推到目标，画圈，配一句口播里的话。整屏的，盖在真人上面。
+     换图：改 IMAGE（照片或者从视频里抽的一帧）；TARGET 是细节在图里的位置，按宽高的比例写：横、竖。 -->
+<div class="back" id="back"></div>
+<div class="view"><img id="image" alt=""><div class="ring" id="ring" data-safe></div></div>
+<div class="say" data-safe id="say">就这么一点点</div>
+<script src="card.js"></script>
+<script>
+  const IMAGE = '示例截图.svg', TARGET = [0.28, 0.745], SCALE = 2.6, ZOOM_AT = 1.0, ZOOM_LENGTH = 0.9;
+  window.CARD = { duration: 4, still: 3.5 };
+  const $ = id => document.getElementById(id);
+  $('image').src = IMAGE;
+  $('back').style.backgroundImage = `url("${IMAGE}")`;
+  window.setT = t => {
+    const p = progress(t, ZOOM_AT, ZOOM_LENGTH), size = 986, tall = size * ($('image').naturalHeight / $('image').naturalWidth || 0.6);
+    const scale = 1 + (SCALE - 1) * p;
+    const x = p * (size / 2 - TARGET[0] * size * scale), y = -tall / 2 * (1 - p) + p * (-TARGET[1] * tall * scale);
+    $('image').style.transformOrigin = '0 0';
+    $('image').style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    $('ring').style.transform = `scale(${pop(t, ZOOM_AT + ZOOM_LENGTH)})`;
+    $('say').style.opacity = progress(t, ZOOM_AT + ZOOM_LENGTH, 0.25);
+  };
+  setT(CARD.still);
+</script>
+</html>
