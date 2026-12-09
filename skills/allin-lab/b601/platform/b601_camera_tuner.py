@@ -161,7 +161,8 @@ class CameraTuner:
         import rebot_capture as rc
 
         # publish_frames: the 现场采集 page keeps its live view (and position check) meanwhile.
-        with rc.open_bound_cameras() as cameras, publish_frames(cameras, recording=False):
+        # unsure="guess": a dark or bumped camera is what this page is for, so it still opens (by USB ID)
+        with rc.open_bound_cameras(unsure="guess") as cameras, publish_frames(cameras, recording=False):
             handles = {role: self._com(cc.CameraControls, cameras[role].device_id) for role in ROLES}
             try:
                 for handle in handles.values():  # zoom/pan/tilt back to default if anything moved them

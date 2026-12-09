@@ -8,7 +8,7 @@
 #   README.md                 这个任务的操作约定：零件怎么摆、夹爪什么时候合、什么算成功
 #   camera-controls.yaml      两台相机的固定参数。在网页「相机参数」页调好后点保存，自动生成
 #   start-pose.json           从臂起始位。没有时用每批第一条开录时的姿态
-#   overhead-reference.jpg    俯视机位参考图 + 标志区域。没有时不提醒机位
+#   overhead-reference.jpg    俯视机位参考图 + 标志区域。没有时不提醒机位，开相机时也只能按 USB 实例 ID 认哪台是俯视
 #   overhead-landmarks.json
 #   camera-brightness.json    两台相机的目标亮度。没有时不自动校准亮度
 #

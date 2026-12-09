@@ -274,7 +274,7 @@ def rig_text(*, python, runtime, leader_port, follower_id, leader_id, wrist, ove
     made = made or datetime.now().strftime("%Y-%m-%d %H:%M")
     return f"""# 本机硬件配置（setup.cmd 生成于 {made}，不进仓库）
 #
-# 平台从这里读本机的端口、相机、运行时和数据目录。换了 USB 口就重新运行 setup.cmd，也可以直接改这里。
+# 平台从这里读本机的端口、相机、运行时和数据目录。主臂换了 USB 口就重新运行 setup.cmd，也可以直接改这里。
 # 每一项的说明见 rig/example.yaml。
 
 schema: 1
@@ -294,7 +294,9 @@ leader:                            # reBot Arm 102 主臂，CH340 串口（换 U
 cameras:
   common: {{type: opencv, backend: 700, fourcc: MJPG, width: 640, height: 480, fps: 30}}   # 700 = DirectShow
   rotation: {{wrist: {int(wrist_rotation)}, overhead: 0}}
-  layouts:                         # 按 USB 实例 ID 认相机；换 USB 口会变，重新运行 setup.cmd
+  # 相机的 USB 实例 ID。任务有俯视参考图时只拿它挑出这型号的两台，哪台是俯视按画面认，拔插、换口、重启都不用管；
+  # 没有参考图的任务按这里的 ID 认，换了口要重新运行 setup.cmd。
+  layouts:
     - name: setup.cmd 检测到的接法
       wrist: [{yaml_str(wrist)}]
       overhead: [{yaml_str(overhead)}]

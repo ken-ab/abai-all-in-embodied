@@ -1,7 +1,7 @@
 # 本机硬件配置的填写示例。平台不读这个文件。
 #
 # 双击 setup.cmd 会检测硬件、写好 rig/local.yaml（不进仓库），一般不用手填。
-# 换电脑、换 USB 口就重新运行 setup.cmd；想自己改，照这里的说明改 rig/local.yaml。
+# 换电脑、主臂换 USB 口就重新运行 setup.cmd；想自己改，照这里的说明改 rig/local.yaml。
 # 环境变量优先：B601_RUNTIME、B601_LEADER_PORT、B601_TASK（选任务）、B601_RIG（换一份本机配置）。
 
 schema: 1
@@ -21,8 +21,11 @@ leader:                            # reBot Arm 102 主臂，CH340 串口（换 U
 cameras:
   common: {type: opencv, backend: 700, fourcc: MJPG, width: 640, height: 480, fps: 30}   # 700 = DirectShow
   rotation: {wrist: 180, overhead: 0}   # 腕部相机倒着装时是 180
-  # 两台同型号相机只能靠 USB 实例 ID 区分，换 USB 口 ID 会变。几种接法按顺序试：
-  # 第一个 when_present 在线的生效，最后一项是兜底，不写 when_present。只有一种接法就只写一项。
+  # 两台同型号相机报的序列号一样，Windows 按先认到哪台、插在哪个口给 USB 实例 ID，拔插、换口、重启后两台的 ID 会对调或变掉。
+  # 任务有俯视参考图（task.yaml 的 cameras.view_reference）时，这里的 ID 只当第一猜测，并用来挑出这型号的两台
+  # （笔记本自带的相机不算）；哪台是俯视按画面认：对得上参考图的是俯视，另一台是腕部。两台都对不上或都对得上，
+  # 录制程序停下说明原因，不瞎猜。没有参考图的任务按这里的 ID 认，换了口要重新运行 setup.cmd。
+  # 几种接法按顺序试：第一个 when_present 在线的生效，最后一项是兜底，不写 when_present。只有一种接法就只写一项。
   layouts:
     - name: 插在扩展坞上时
       when_present: 'USB\VID_0000&PID_0001&MI_00\0&AAAAAAA&0&0000'

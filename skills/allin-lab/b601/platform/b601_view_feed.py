@@ -171,7 +171,8 @@ class LiveFeed:
                 if recording_requested() or tuning_requested():
                     continue
                 try:
-                    with open_bound_cameras() as cams, publish_frames(cams, recording=False):
+                    # unsure="guess": when the pictures do not tell the cameras apart, still show them (by USB ID)
+                    with open_bound_cameras(unsure="guess") as cams, publish_frames(cams, recording=False):
                         self.error = ""
                         while self.wanted() and not recording_requested() and not tuning_requested():
                             self.stop.wait(.04)
