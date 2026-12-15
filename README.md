@@ -24,20 +24,9 @@
 
 <p align="center"><img src="docs/assets/cards.jpg" width="900" alt="自带的示例卡：计数格、曲线、多组对比表、提示词窗口、便利贴墙等"></p>
 
-剪完的片子会放进抖音、视频号、小红书的手机界面里给你看，字幕和卡片有没有被平台的按钮挡住，一眼就知道。
+剪完的片子会放进抖音、视频号、小红书的手机界面里给你看，字幕和卡片有没有被平台的按钮挡住，一眼就知道。下面是我 Day 46 那期「π0.5 白训了！腕摄看不到孔」的预览：
 
-<p align="center"><img src="docs/assets/mobile-preview.gif" width="720" alt="同一条视频在抖音、视频号、小红书手机界面里的样子"></p>
-
-上面这条是仓库自带的示例，人物是画的。想先看看它能做什么，不用准备素材，在仓库文件夹里运行（用 `/plugin` 装的也要先把仓库下载下来）：
-
-```sh
-python -m pip install playwright
-python skills/abai-allin-video/examples/demo/run_demo.py --out demo
-```
-
-两三分钟，从一段画出来的口播一路做到成片和手机预览。下面是它自动拼的抽帧总览：
-
-<p align="center"><img src="docs/assets/contact-sheet.jpg" width="900" alt="示例成片每秒一帧的总览：竖框加大字、全屏真人、卡片模式"></p>
+<p align="center"><img src="docs/assets/mobile-preview.gif" width="700" alt="Day 46 这期成片在抖音、微信视频号、小红书手机界面里的样子：同一帧画面，三个平台的按钮和文案位置不一样"></p>
 
 它还能做论文讲解：把笔记排成对着讲的 PPT，右下角留好人像的位置，录一遍再帮你改讲稿。我录过的 π0.5、π0.6 两期[每一页讲什么、讲多久](skills/abai-allin-video/examples/补充讲解/两期实录.md)写在里面，下面是 π0.6 那期的几页，能直接改成你自己的。
 
@@ -45,9 +34,11 @@ python skills/abai-allin-video/examples/demo/run_demo.py --out demo
 
 ## 阿白 All In Lab
 
-我自己在 reBot Arm B601-RS 上用的[采集平台](skills/abai-allin-lab/b601/README.md)：一个开在本机的网页，采数据和模型推理都在上面做。下面是现场采集页，左边是采集终端，右边是俯视和腕部两路相机的实时画面。
+我自己在 reBot Arm B601-RS 上用的[采集平台](skills/abai-allin-lab/b601/README.md)：一个开在本机的网页，采数据和模型推理都在上面做。它有三个页面：
 
-<p align="center"><img src="docs/assets/capture-page.png" width="900" alt="现场采集页：左边是采集终端，可以选拖动示教，点开始采集；右边是顶视和腕视两路相机的实时画面；右上角是手机、数据回看、现场采集、相机参数"></p>
+<p align="center"><img src="docs/assets/lab-pages.jpg" width="900" alt="采集平台的三个页面。上面是现场采集：左边是采集终端，下拉框里选拖动示教、主从遥操作、模型推理，右边是顶视和腕视两路相机的实时画面。左下是数据回看：两路相机的录像并排，下面是播放条和当前帧的七个关节角度。右下是相机参数：对焦、曝光、增益、亮度、对比度，左边实时看清晰度和亮度"></p>
+
+这是我自己机器上的样子。现场采集的下拉框里，前四项是平台自带的；下面「真机推理」「RLT」那几项是我给自己的实验加的，仓库里不带。你自己的模型接在「模型推理」上，[怎么接看这里](skills/abai-allin-lab/b601/docs/接入推理服务.md)。
 
 平台里有这些：
 
@@ -58,8 +49,6 @@ python skills/abai-allin-video/examples/demo/run_demo.py --out demo
 - **逐条回看**：两路相机对着看，一帧一帧翻
 - **接你自己的模型**：训好以后[把你自己的推理服务接上](skills/abai-allin-lab/b601/docs/接入推理服务.md)，模型来控制机械臂，做错了按 H 用手接过来，跑完数成功率
 - **建自己的任务**：一条命令新建，每个任务一份配置
-
-<p align="center"><img src="docs/assets/review-page.png" width="900" alt="数据回看页：俯视相机和腕部相机的录像并排，下面是播放、前一帧、后一帧和进度条"></p>
 
 双击就能装好，自检没问题就能开始录。录下来的是标准的 LeRobot 数据集，拿去怎么训由你定。它不带训练代码和模型。上电之前先读[安全](skills/abai-allin-lab/b601/docs/安全.md)，这台臂断力就会往下掉。
 
