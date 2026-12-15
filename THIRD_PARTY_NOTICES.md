@@ -7,13 +7,13 @@
 ### cheat-on-content
 
 - 来源：https://github.com/XBuilderLAB/cheat-on-content ，参照提交 `de3882d`
-- 许可：MIT，`Copyright (c) 2026 cheat-on-content contributors`，原文在 [skills/allin-video/review/LICENSE](skills/allin-video/review/LICENSE)
-- 位置：`skills/allin-video/review/`、`skills/allin-video/references/发布后复盘.md`、`skills/allin-video/templates/预测.md`
-- 沿用了什么、改了什么：见 [review/README.md](skills/allin-video/review/README.md)
+- 许可：MIT，`Copyright (c) 2026 cheat-on-content contributors`，原文在 [skills/abai-allin-video/review/LICENSE](skills/abai-allin-video/review/LICENSE)
+- 位置：`skills/abai-allin-video/review/`、`skills/abai-allin-video/references/发布后复盘.md`、`skills/abai-allin-video/templates/预测.md`
+- 沿用了什么、改了什么：见 [review/README.md](skills/abai-allin-video/review/README.md)
 
 ### OpenPI
 
-在 allin-lab 的平台里，许可证原文在 [b601/licenses](skills/allin-lab/b601/licenses/)。
+在 abai-allin-lab 的平台里，许可证原文在 [b601/licenses](skills/abai-allin-lab/b601/licenses/)。
 
 | 来源 | 许可 | 用在哪、改了什么 |
 |---|---|---|
@@ -26,13 +26,13 @@
 | 项目 | 作者 | 许可 | 用在哪 |
 |---|---|---|---|
 | [AI剪口播](https://github.com/Guanbin-Huang/peter-agent-skills-public)，源自 [ai-jian-koubo](https://github.com/lcbuaaliu/ai-jian-koubo) | Peter Huang、栗氪聊 AI | AGPL-3.0 | 粗剪流程参考过它的思路，脚本和说明是独立写的 |
-| [kelip-paper-reading](https://github.com/skJack/kelip-paper-reading) | skJack | MIT | 逐段带读论文，读完回来用 allin-study 整理 |
+| [kelip-paper-reading](https://github.com/skJack/kelip-paper-reading) | skJack | MIT | 逐段带读论文，读完回来用 abai-allin-study 整理 |
 
 ## 运行时由用户自己安装的
 
 没有打包进仓库，装的时候遵守各自的许可：FFmpeg、Playwright、faster-whisper 或 mlx-whisper 及其模型、KaTeX、marked、PptxGenJS、sharp、pypdfium2、Pillow。
 
-allin-lab 另外要：Seeed 的 [LeRobot 分支](https://github.com/Seeed-Projects/lerobot)（Apache-2.0）和两个机械臂插件、motorbridge、PEAK 的 PCAN-USB 驱动。模型和推理服务由用户自己准备，遵守它们各自的许可。
+abai-allin-lab 另外要：Seeed 的 [LeRobot 分支](https://github.com/Seeed-Projects/lerobot)（Apache-2.0）和两个机械臂插件、motorbridge、PEAK 的 PCAN-USB 驱动。模型和推理服务由用户自己准备，遵守它们各自的许可。
 
 ## 字体、图片、论文
 

@@ -48,29 +48,29 @@ jobs:
         run: python tools/check_release.py
       - name: 敏感信息扫描的测试
         run: python -m unittest discover tools -v
-      - name: allin-lab 安装脚本
-        working-directory: skills/allin-lab
+      - name: abai-allin-lab 安装脚本
+        working-directory: skills/abai-allin-lab
         run: python -m unittest -v
-      - name: allin-video 环境检查
-        run: python skills/allin-video/scripts/doctor.py
-      - name: allin-video
-        working-directory: skills/allin-video
+      - name: abai-allin-video 环境检查
+        run: python skills/abai-allin-video/scripts/doctor.py
+      - name: abai-allin-video
+        working-directory: skills/abai-allin-video
         run: |
           pip install playwright
           python -m playwright install chromium
           python -m unittest discover tests -v
-      - name: allin-video 示例全流程
-        run: python skills/allin-video/examples/demo/run_demo.py --out demo-out --no-server
+      - name: abai-allin-video 示例全流程
+        run: python skills/abai-allin-video/examples/demo/run_demo.py --out demo-out --no-server
       - name: 笔记和讲解 PPT 的依赖
         shell: bash
         run: |
           mkdir -p "$HOME/.allin"
-          cp skills/allin-study/scripts/package.json "$HOME/.allin/"
+          cp skills/abai-allin-study/scripts/package.json "$HOME/.allin/"
           cd "$HOME/.allin" && npm install --no-audit --no-fund && npx playwright install chromium
-      - name: allin-study
-        run: node --test skills/allin-study/tests/smoke.test.mjs
-      - name: allin-video 讲解 PPT
-        run: node --test skills/allin-video/tests/deck.test.mjs
+      - name: abai-allin-study
+        run: node --test skills/abai-allin-study/tests/smoke.test.mjs
+      - name: abai-allin-video 讲解 PPT
+        run: node --test skills/abai-allin-video/tests/deck.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -97,7 +97,7 @@ jobs:
           python-version: "3.12"
       - name: 装到一个新文件夹
         shell: pwsh
-        run: python skills/allin-lab/scripts/install_platform.py "$env:RUNNER_TEMP/我的 b601"
+        run: python skills/abai-allin-lab/scripts/install_platform.py "$env:RUNNER_TEMP/我的 b601"
       - name: setup.cmd --check 在没装环境时只报告
         shell: pwsh
         run: |

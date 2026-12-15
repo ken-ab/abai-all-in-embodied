@@ -1,5 +1,16 @@
 # 更新记录
 
+## 2.1.0（2026-12-15）
+
+**改名**
+
+- 整个项目叫「阿白 All In Embodied」，三个 skill 叫阿白 All In Video、阿白 All In Lab、阿白 All In Study。安装和调用时的名字跟着改成 `abai-allin-video`、`abai-allin-lab`、`abai-allin-study`，插件名改成 `abai-all-in-embodied`，仓库地址改成 `ken-ab/abai-all-in-embodied`，旧地址会自动跳到新地址。下面旧条目里的 `allin-video`、`allin-lab`、`allin-study` 是当时的名字。
+- 以前装过的：用 `/plugin` 装的，卸掉旧的 `all-in-embodied`，再按 README 重装；手动复制的，把 skills 目录里旧的三个文件夹删掉，换成新的三个。你自己项目里的文件不用动。
+
+**README**
+
+- 重写：三个 skill 各自能做什么、什么时候用哪个，加了采集平台的页面截图和我的抖音、小红书主页。
+
 ## 2.0.1（2026-12-09）
 
 **allin-lab（做实验）**

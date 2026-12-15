@@ -1,12 +1,12 @@
 {
-  "name": "all-in-embodied",
+  "name": "abai-all-in-embodied",
   "owner": {"name": "阿白不是黑"},
-  "metadata": {"description": "All In 具身的三个 skill：剪视频、做实验、学路线"},
+  "metadata": {"description": "阿白 All In Embodied 的三个 skill：剪视频、做实验、学路线"},
   "plugins": [
     {
-      "name": "all-in-embodied",
+      "name": "abai-all-in-embodied",
       "source": "./",
-      "description": "剪口播视频（allin-video）、用 B601 机械臂采数据、接自己的模型上真机（allin-lab）、从零学具身智能（allin-study）"
+      "description": "剪口播视频（abai-allin-video）、用 B601 机械臂采数据、接自己的模型上真机（abai-allin-lab）、从零学具身智能（abai-allin-study）"
     }
   ]
 }

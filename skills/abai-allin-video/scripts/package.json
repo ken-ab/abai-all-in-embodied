@@ -1,0 +1,17 @@
+{
+  "name": "allin-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "abai-allin-study 和 abai-allin-video 共用的依赖：笔记转 HTML/PDF、讲解 PPT。装一次两边都能用",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "katex": "0.16.22",
+    "marked": "17.0.5",
+    "playwright": "1.62.1",
+    "pptxgenjs": "4.0.1",
+    "sharp": "0.35.5"
+  }
+}

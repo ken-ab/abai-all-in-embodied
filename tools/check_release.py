@@ -26,9 +26,9 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent
 TEXT = {".md", ".py", ".mjs", ".js", ".css", ".html", ".json", ".yaml", ".yml", ".csv", ".txt", ".svg", ".sh", ".cmd", ""}
 VIDEOS = set()  # 允许进仓库的视频，一条一条列：必须是作者自己拍的，而且人看过画面
-PYTHON_312 = "skills/allin-lab/b601/"  # 机械臂平台固定用 3.12，其余的要能在 3.11 上跑
+PYTHON_312 = "skills/abai-allin-lab/b601/"  # 机械臂平台固定用 3.12，其余的要能在 3.11 上跑
 SKIP = {".git", "__pycache__", "node_modules", ".venv"}
-SHARED = ("scripts/lib/common.mjs", "scripts/lib/checks.mjs", "scripts/package.json")  # allin-study 和 allin-video 各带一份，要一样
+SHARED = ("scripts/lib/common.mjs", "scripts/lib/checks.mjs", "scripts/package.json")  # abai-allin-study 和 abai-allin-video 各带一份，要一样
 LINK = re.compile(r"(?<!\\)\]\(([^)\s]+?)(?:\s+\"[^\"]*\")?\)|(?:src|href)=\"([^\"]+)\"")
 
 
@@ -211,9 +211,9 @@ def main():
         if args.final and "<账号>" in text and path != Path(__file__).resolve():
             problems.append(f"{relative}  还有没替换的 <账号>")
     for name in SHARED:
-        pair = [ROOT / "skills" / skill / name for skill in ("allin-study", "allin-video")]
+        pair = [ROOT / "skills" / skill / name for skill in ("abai-allin-study", "abai-allin-video")]
         if not all(p.is_file() for p in pair) or pair[0].read_bytes() != pair[1].read_bytes():
-            problems.append(f"{name}  allin-study 和 allin-video 里的两份不一样，改了一边要拷到另一边")
+            problems.append(f"{name}  abai-allin-study 和 abai-allin-video 里的两份不一样，改了一边要拷到另一边")
     forgotten(problems)
     skills = sorted(p.parent for p in (ROOT / "skills").glob("*/SKILL.md"))
     for folder in skills:
